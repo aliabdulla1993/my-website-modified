@@ -1,0 +1,22 @@
+/*=============== ABOUT ===============*/
+.about{
+   position: relative;
+
+   &__container{
+      row-gap: 3rem;
+      overflow-y: clip;
+   }
+   &__data .section__title{
+      margin-bottom: 1.5rem;
+      text-align: initial;
+   }
+   &__description{
+      font-size: var(--h2-font-size);
+      margin-bottom: 2rem;
+
+      & b{
+         color: var(--first-color);
+         font-weight: var(--font-semi-bold);
+      }
+   }
+}

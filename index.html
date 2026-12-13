@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <meta name="description" content="Portfolio of Ali Al-Abdullah, Chartered Structural Engineer (CEng MICE), combining structural design, BIM coordination, interactive career roadmap, engineering tools, visualisations and AI.">
+
+   <!--=============== FAVICON ===============-->
+   <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+
+   <!--=============== REMIXICONS ===============-->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+
+   <!--=============== CSS ===============-->
+   <link rel="stylesheet" href="assets/css/styles.css">
+
+   <title>Ali Al-Abdullah | Chartered Structural Engineer</title>
+</head>
+<body>
+   <!--==================== HEADER ====================-->
+   <header class="header" id="header">
+      <div class="blob-animate"></div>
+
+      <nav class="nav container" aria-label="Primary navigation">
+         <a href="index.html" class="nav__logo">Ali Al-Abdullah</a>
+
+         <button
+            type="button"
+            class="nav__toggle"
+            id="nav-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="nav-menu"
+         >
+            <svg class="nav__icon-open" viewBox="0 0 24 24" aria-hidden="true">
+               <line x1="4" y1="7" x2="20" y2="7"></line>
+               <line x1="4" y1="12" x2="20" y2="12"></line>
+               <line x1="8" y1="17" x2="20" y2="17"></line>
+            </svg>
+            <svg class="nav__icon-close" viewBox="0 0 24 24" aria-hidden="true">
+               <line x1="6" y1="6" x2="18" y2="18"></line>
+               <line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
+         </button>
+
+         <div class="nav__menu" id="nav-menu">
+            <ul class="nav__list">
+               <li><a href="index.html" class="nav__link active-link" aria-current="page">Home</a></li>
+               <li><a href="#roadmap" class="nav__link">Roadmap</a></li>
+               <li><a href="tools.html" class="nav__link">Tools</a></li>
+               <li><a href="visualisations.html" class="nav__link">Visualisations</a></li>
+               <li><a href="courses.html" class="nav__link">Courses</a></li>
+               <li><a href="blogs.html" class="nav__link">Blogs</a></li>
+               <li><a href="#contact" class="nav__link">Contact</a></li>
+            </ul>
+         </div>
+      </nav>
+   </header>
+
+   <!--==================== MAIN ====================-->
+   <main class="main">
+      <!--==================== HOME ====================-->
+      <section class="home section" id="home">
+         <div class="home__shadow"></div>
+
+         <div class="home__container container grid">
+            <div class="home__data">
+               <p class="home__greeting">Hello, I'm</p>
+               <h1 class="home__name">Ali <br> Al-Abdullah</h1>
+            </div>
+
+            <div class="home__image">
+               <div class="blob-animate"></div>
+               <img src="assets/img/me.png" alt="Portrait of Ali Al-Abdullah" width="1331" height="1536" fetchpriority="high" class="home__perfil">
+            </div>
+
+            <div class="home__info">
+               <p class="home__split">Chartered Structural Engineer</p>
+               <h2 class="home__profession-1">CEng MICE</h2>
+               <h2 class="home__profession-2">Structural BIM &amp; AI</h2>
+               <p class="home__location">Telford, England, United Kingdom</p>
+
+               <div class="home__actions">
+                  <a href="#roadmap" class="button">
+                     Career Roadmap <i class="ri-route-line" aria-hidden="true"></i>
+                  </a>
+                  <a href="tools.html" class="button--ghost">
+                     Tools &amp; Scripts <i class="ri-terminal-box-line" aria-hidden="true"></i>
+                  </a>
+               </div>
+            </div>
+
+            <div class="home__social">
+               <a href="https://www.linkedin.com/in/alialabdullah993/" target="_blank" rel="noopener" class="home__social-link" aria-label="LinkedIn">
+                  <i class="ri-linkedin-box-line" aria-hidden="true"></i>
+               </a>
+
+               <a href="mailto:ali.abdulla.1993@gmail.com" class="home__social-link" aria-label="Email">
+                  <i class="ri-mail-line" aria-hidden="true"></i>
+               </a>
+            </div>
+         </div>
+      </section>
+
+      <!--==================== ABOUT OVERVIEW ====================-->
+      <section class="about section" id="about">
+         <div class="about__container container grid">
+            <div class="about__data">
+               <h2 class="section__title">
+                  <span>Engineering</span>
+                  <br> With Purpose
+               </h2>
+
+               <p class="about__description">
+                  I'm a <b>Chartered Structural Engineer (CEng MICE)</b> based
+                  in Telford, England, with over ten years of experience in
+                  civil and water infrastructure across Lebanon, Hungary and the UK.
+                  My work combines structural design, multidisciplinary BIM
+                  coordination and practical Python and Dynamo automation,
+                  alongside postgraduate study in AI.
+               </p>
+
+               <a href="#roadmap" class="about__more-link">
+                  Explore the interactive career &amp; education roadmap <i class="ri-arrow-down-line" aria-hidden="true"></i>
+               </a>
+            </div>
+
+            <div class="about__highlights">
+               <article class="about__highlight">
+                  <span class="about__highlight-label">Professional status</span>
+                  <h3>CEng MICE</h3>
+                  <p>Chartered Engineer and Chartered Member of ICE</p>
+               </article>
+               <article class="about__highlight">
+                  <span class="about__highlight-label">Experience</span>
+                  <h3>10+ years</h3>
+                  <p>Infrastructure delivery in the UK and internationally</p>
+               </article>
+               <article class="about__highlight">
+                  <span class="about__highlight-label">Engineering</span>
+                  <h3>Structural design</h3>
+                  <p>Concrete, foundations, retaining structures and temporary works</p>
+               </article>
+               <article class="about__highlight">
+                  <span class="about__highlight-label">Digital delivery</span>
+                  <h3>BIM &amp; automation</h3>
+                  <p>Python and Dynamo engineering workflows</p>
+               </article>
+               <p class="about__recognition">
+                  Languages: Arabic (native or bilingual), English (full professional proficiency) and Hungarian (limited working proficiency).
+               </p>
+            </div>
+         </div>
+      </section>
+
+      <!--==================== TWO HORIZONTAL ROADMAPS ====================-->
+      <section class="roadmap-section section" id="roadmap" aria-labelledby="roadmap-title">
+         <div class="container">
+            <h2 class="section__title" id="roadmap-title">
+               Education &amp; Career <span>Roadmaps</span>
+            </h2>
+
+            <div class="roadmap-stack">
+               <!-- Horizontal Roadmap 1: Education -->
+               <div class="roadmap-panel">
+                  <div class="roadmap-panel__header">
+                     <span class="roadmap-track-label roadmap-track-label--edu">
+                        <i class="ri-graduation-cap-line" aria-hidden="true"></i>
+                        Education Pathway (2011 – 2026)
+                     </span>
+                     <span class="roadmap-panel__hint">Click any year or card to inspect details</span>
+                  </div>
+
+                  <div class="roadmap-scroll">
+                     <div class="roadmap-horizontal roadmap-horizontal--edu" id="roadmap-edu-horizontal"></div>
+                  </div>
+               </div>
+
+               <!-- Horizontal Roadmap 2: Career & Projects -->
+               <div class="roadmap-panel">
+                  <div class="roadmap-panel__header">
+                     <span class="roadmap-track-label roadmap-track-label--career">
+                        <i class="ri-briefcase-3-line" aria-hidden="true"></i>
+                        Career &amp; Selected Projects (2015 – Present)
+                     </span>
+                     <span class="roadmap-panel__hint">Click any year or card to inspect details</span>
+                  </div>
+
+                  <div class="roadmap-scroll">
+                     <div class="roadmap-horizontal roadmap-horizontal--career" id="roadmap-career-horizontal"></div>
+                  </div>
+               </div>
+
+               <!-- Interactive Detail Inspector -->
+               <div class="roadmap-inspector" id="roadmap-inspector" aria-live="polite"></div>
+            </div>
+
+            <noscript>
+               <p>Enable JavaScript to interact with the horizontal education and career roadmaps.</p>
+            </noscript>
+         </div>
+      </section>
+
+      <!--==================== SERVICES / CORE EXPERTISE & EXACT SKILLS ====================-->
+      <section class="services section" id="services">
+         <h2 class="section__title">Skills &amp; <span>Core Expertise</span></h2>
+
+         <div class="services__container container grid">
+            <div class="services__card services-open">
+               <div class="blob"></div>
+
+               <div class="services__data">
+                  <h3 class="services__title">Structural Engineering</h3>
+                  <p class="services__description">
+                     Reinforced-concrete design, foundations, retaining
+                     structures, temporary works and technical review for
+                     complex infrastructure projects.
+                  </p>
+               </div>
+
+               <div class="services__info">
+                  <h4 class="services__subtitle">Skills &amp; Tools</h4>
+
+                  <ul class="services__skills">
+                     <li class="services__skill">Eurocodes</li>
+                     <li class="services__skill">British Standards</li>
+                     <li class="services__skill">RC Design</li>
+                     <li class="services__skill">Foundations</li>
+                     <li class="services__skill">Temporary Works</li>
+                     <li class="services__skill">CDM 2015</li>
+                     <li class="services__skill">Low-Carbon Design</li>
+                     <li class="services__skill">Technical Review</li>
+                     <li class="services__skill">Tekla Structural Designer</li>
+                     <li class="services__skill">Tekla Tedds</li>
+                     <li class="services__skill">STAAD.Pro</li>
+                     <li class="services__skill">SAP2000 / ETABS</li>
+                     <li class="services__skill">ANSYS / PLAXIS</li>
+                  </ul>
+               </div>
+
+               <button type="button" class="services__button" aria-label="Toggle Structural Engineering skills" aria-expanded="true">
+                  <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+               </button>
+            </div>
+
+            <div class="services__card services-close">
+               <div class="blob blob-2"></div>
+
+               <div class="services__data">
+                  <h3 class="services__title">BIM &amp; Automation</h3>
+                  <p class="services__description">
+                     Multidisciplinary model coordination and digital
+                     engineering workflows that improve consistency,
+                     quality and project delivery.
+                  </p>
+               </div>
+
+               <div class="services__info">
+                  <h4 class="services__subtitle">Skills &amp; Tools</h4>
+
+                  <ul class="services__skills">
+                     <li class="services__skill">Revit</li>
+                     <li class="services__skill">Civil 3D / AutoCAD</li>
+                     <li class="services__skill">MicroStation</li>
+                     <li class="services__skill">CADS RC / PowerRebar</li>
+                     <li class="services__skill">Python</li>
+                     <li class="services__skill">Dynamo</li>
+                     <li class="services__skill">MATLAB</li>
+                     <li class="services__skill">MS Project / Planner</li>
+                  </ul>
+               </div>
+
+               <button type="button" class="services__button" aria-label="Toggle BIM & Automation skills" aria-expanded="false">
+                  <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+               </button>
+            </div>
+         </div>
+      </section>
+
+      <!--==================== CREDENTIALS, AWARDS & VOLUNTEERING ====================-->
+      <section class="profile-section section" id="credentials" aria-labelledby="credentials-title">
+         <div class="profile-section__content container">
+            <p class="profile-section__eyebrow">Verified record</p>
+            <h2 class="section__title" id="credentials-title">Credentials &amp; <span>Recognition</span></h2>
+
+            <div class="cred-tabs" role="group" aria-label="Credential categories">
+               <button type="button" class="filter-pill is-active js-cred-tab" data-cred-target="cred-awards" aria-pressed="true">
+                  Awards &amp; Scholarships
+               </button>
+               <button type="button" class="filter-pill js-cred-tab" data-cred-target="cred-licenses" aria-pressed="false">
+                  Licenses &amp; Certifications
+               </button>
+               <button type="button" class="filter-pill js-cred-tab" data-cred-target="cred-community" aria-pressed="false">
+                  Volunteering &amp; Updates
+               </button>
+            </div>
+
+            <div class="cred-panel" id="cred-awards">
+               <div class="profile-grid">
+                  <article class="profile-card">
+                     <span class="profile-card__meta">November 2020</span>
+                     <h3>Second place</h3>
+                     <p>Mott MacDonald Dynamo Hackathon.</p>
+                  </article>
+                  <article class="profile-card">
+                     <span class="profile-card__meta">April 2024</span>
+                     <h3>Mott MacDonald scholarship</h3>
+                     <p>Scholarship for postgraduate study in Computer Science with AI.</p>
+                  </article>
+                  <article class="profile-card">
+                     <span class="profile-card__meta">August 2017</span>
+                     <h3>Stipendium Hungaricum</h3>
+                     <p>Scholarship for MSc Structural Engineering at Budapest University of Technology and Economics.</p>
+                  </article>
+                  <article class="profile-card">
+                     <span class="profile-card__meta">September 2011</span>
+                     <h3>ULYP full scholarship</h3>
+                     <p>Undergraduate scholarship for BSc Civil Engineering.</p>
+                  </article>
+                  <article class="profile-card">
+                     <span class="profile-card__meta">September 2013</span>
+                     <h3>Certificate of Appreciation</h3>
+                     <p>Recognised by UNRWA for contributing to an English education programme.</p>
+                  </article>
+               </div>
+            </div>
+
+            <div class="cred-panel" id="cred-licenses" hidden>
+               <div class="profile-grid">
+                  <article class="profile-card">
+                     <span class="profile-card__meta">Issued November 2026</span>
+                     <h3>Chartered Engineer (CEng MICE)</h3>
+                     <p>Institution of Civil Engineers.</p>
+                  </article>
+                  <article class="profile-card">
+                     <span class="profile-card__meta">September 2026 – September 2029</span>
+                     <h3>National Water Hygiene (EUSR)</h3>
+                     <p>Energy &amp; Utility Skills.</p>
+                  </article>
+                  <article class="profile-card">
+                     <span class="profile-card__meta">July 2022 – July 2027</span>
+                     <h3>Construction Skills Certification Scheme</h3>
+                     <p>Construction Industry Training Board (CITB).</p>
+                  </article>
+               </div>
+            </div>
+
+            <div class="cred-panel" id="cred-community" hidden>
+               <div class="profile-grid">
+                  <article class="profile-card">
+                     <span class="profile-card__meta">September 2011 – October 2015</span>
+                     <h3>Scholarship Outreach Volunteer</h3>
+                     <p>Unite Lebanon Youth Project. Shared scholarship opportunities and helped students understand eligibility and application requirements.</p>
+                  </article>
+                  <article class="profile-card">
+                     <span class="profile-card__meta">Knowledge sharing</span>
+                     <h3>Publications &amp; Presentations</h3>
+                     <p>Ready for future technical papers, webinars, and engineering talks.</p>
+                  </article>
+                  <article class="profile-card">
+                     <span class="profile-card__meta">Professional updates</span>
+                     <h3>News &amp; Highlights</h3>
+                     <p>Space reserved for future milestones, project notes, and releases.</p>
+                  </article>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!--==================== RESOURCE HUB PORTALS ====================-->
+      <section class="hub-portal section" id="hub">
+         <div class="container">
+            <h2 class="section__title">
+               Digital <span>Hub</span>
+            </h2>
+
+            <div class="hub-portal__grid">
+               <article class="hub-portal__card">
+                  <div>
+                     <span class="hub-portal__icon"><i class="ri-terminal-box-line" aria-hidden="true"></i></span>
+                     <h3>Tools &amp; Scripts</h3>
+                     <p>Interactive preliminary calculators, Python and Dynamo automation templates, and QA utilities structured for easy expansion.</p>
+                  </div>
+                  <a href="tools.html" class="hub-portal__link">
+                     Open Tools &amp; Scripts <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                  </a>
+               </article>
+
+               <article class="hub-portal__card">
+                  <div>
+                     <span class="hub-portal__icon"><i class="ri-line-chart-line" aria-hidden="true"></i></span>
+                     <h3>Visualisations</h3>
+                     <p>Interactive Canvas and SVG structural mechanics and geotechnical concept labs, plus reserved BIM and carbon gallery slots.</p>
+                  </div>
+                  <a href="visualisations.html" class="hub-portal__link">
+                     Open Visualisations <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                  </a>
+               </article>
+
+               <article class="hub-portal__card">
+                  <div>
+                     <span class="hub-portal__icon"><i class="ri-book-open-line" aria-hidden="true"></i></span>
+                     <h3>Courses</h3>
+                     <p>Modular course outlines covering Eurocode RC workflows, temporary works constructability, and Python/Dynamo/AI automation.</p>
+                  </div>
+                  <a href="courses.html" class="hub-portal__link">
+                     Open Courses <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                  </a>
+               </article>
+
+               <article class="hub-portal__card">
+                  <div>
+                     <span class="hub-portal__icon"><i class="ri-article-line" aria-hidden="true"></i></span>
+                     <h3>Blogs &amp; Notes</h3>
+                     <p>Technical articles, engineering lessons learned, and computational notes structured for easy publishing.</p>
+                  </div>
+                  <a href="blogs.html" class="hub-portal__link">
+                     Open Blogs &amp; Notes <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                  </a>
+               </article>
+            </div>
+         </div>
+      </section>
+
+      <!--==================== CONTACT ====================-->
+      <section class="contact section" id="contact">
+         <div class="contact__container container grid">
+            <div class="contact__data">
+               <h2 class="section__title">Contact Me</h2>
+
+               <p class="contact__description">Let's connect about engineering, digital tools or collaboration.</p>
+
+               <button type="button" class="contact__button button" id="contact-btn">
+                  Copy email <i class="ri-file-copy-line" aria-hidden="true"></i>
+                  <span class="contact__email" id="contact-email">ali.abdulla.1993@gmail.com</span>
+               </button>
+            </div>
+
+            <div class="contact__content grid">
+               <div class="contact__info grid">
+                  <div>
+                     <h3 class="contact__title">Email</h3>
+                     <address class="contact__address">ali.abdulla.1993@gmail.com</address>
+                  </div>
+
+                  <div>
+                     <h3 class="contact__title">Location</h3>
+                     <address class="contact__address">Telford, UK</address>
+                  </div>
+               </div>
+
+               <div class="contact__write">
+                  <h3 class="contact__title">Connect</h3>
+
+                  <div class="contact__links">
+                     <a href="mailto:ali.abdulla.1993@gmail.com" class="contact__link">
+                        Send an email
+                        <i class="ri-arrow-right-up-long-line" aria-hidden="true"></i>
+                     </a>
+
+                     <a href="https://www.linkedin.com/in/alialabdullah993/" target="_blank" rel="noopener" class="contact__link">
+                        LinkedIn message
+                        <i class="ri-arrow-right-up-long-line" aria-hidden="true"></i>
+                     </a>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+   </main>
+
+   <!--==================== FOOTER ====================-->
+   <footer class="footer grid">
+      <div class="blob-animate"></div>
+
+      <nav class="footer__nav container" aria-label="Footer navigation">
+         <a href="index.html">Home</a>
+         <a href="index.html#roadmap">Roadmap</a>
+         <a href="index.html#credentials">Credentials</a>
+         <a href="tools.html">Tools</a>
+         <a href="visualisations.html">Visualisations</a>
+         <a href="courses.html">Courses</a>
+         <a href="blogs.html">Blogs</a>
+         <a href="https://www.linkedin.com/in/alialabdullah993/" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+
+      <div class="footer__copy">
+         All Rights Reserved By <span>Ali Al-Abdullah</span>
+      </div>
+
+      <div class="footer__year">
+         &#169; <span id="footer-year"></span>
+      </div>
+   </footer>
+
+   <!--=============== SCROLLREVEAL ===============-->
+   <script src="assets/js/scrollreveal.min.js"></script>
+
+   <!--=============== ROADMAP & MAIN JS ===============-->
+   <script src="assets/js/roadmap.js"></script>
+   <script src="assets/js/main.js"></script>
+</body>
+</html>

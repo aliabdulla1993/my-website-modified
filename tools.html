@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <meta name="description" content="Engineering scripts, preliminary calculators, Dynamo/Revit templates and AI workflow utilities by Ali Al-Abdullah.">
+   <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+   <link rel="stylesheet" href="assets/css/styles.css">
+   <title>Tools &amp; Scripts | Ali Al-Abdullah</title>
+</head>
+<body>
+   <header class="header" id="header">
+      <div class="blob-animate"></div>
+
+      <nav class="nav container" aria-label="Primary navigation">
+         <a href="index.html" class="nav__logo">Ali Al-Abdullah</a>
+
+         <button
+            type="button"
+            class="nav__toggle"
+            id="nav-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="nav-menu"
+         >
+            <svg class="nav__icon-open" viewBox="0 0 24 24" aria-hidden="true">
+               <line x1="4" y1="7" x2="20" y2="7"></line>
+               <line x1="4" y1="12" x2="20" y2="12"></line>
+               <line x1="8" y1="17" x2="20" y2="17"></line>
+            </svg>
+            <svg class="nav__icon-close" viewBox="0 0 24 24" aria-hidden="true">
+               <line x1="6" y1="6" x2="18" y2="18"></line>
+               <line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
+         </button>
+
+         <div class="nav__menu" id="nav-menu">
+            <ul class="nav__list">
+               <li><a href="index.html" class="nav__link">Home</a></li>
+               <li><a href="index.html#roadmap" class="nav__link">Roadmap</a></li>
+               <li><a href="tools.html" class="nav__link active-link" aria-current="page">Tools</a></li>
+               <li><a href="visualisations.html" class="nav__link">Visualisations</a></li>
+               <li><a href="courses.html" class="nav__link">Courses</a></li>
+               <li><a href="index.html#contact" class="nav__link">Contact</a></li>
+            </ul>
+         </div>
+      </nav>
+   </header>
+
+   <main class="main">
+      <section class="page-hero section">
+         <div class="page-hero__inner container">
+            <p class="profile-section__eyebrow">Engineering utilities &amp; automation</p>
+            <h1 class="section__title">Tools &amp; <span>Scripts</span></h1>
+            <p class="page-hero__lead">
+               A modular hub for preliminary structural calculators, Python and Dynamo BIM utilities, and applied AI workflow templates. Add new tools anytime by appending an entry to <code>assets/js/catalog-data.js</code>.
+            </p>
+            <div class="page-hero__actions">
+               <a href="#demo-beam-calc" class="button">
+                  Try Beam Quick Check <i class="ri-calculator-line" aria-hidden="true"></i>
+               </a>
+               <a href="#demo-rebar-calc" class="button--ghost">
+                  RC Bar Spacing Helper <i class="ri-grid-line" aria-hidden="true"></i>
+               </a>
+            </div>
+         </div>
+      </section>
+
+      <section class="section" aria-labelledby="catalog-title">
+         <div class="container">
+            <div class="disclaimer-banner" role="note">
+               <i class="ri-information-line" aria-hidden="true"></i>
+               <div>
+                  <strong>Preliminary &amp; Educational Use:</strong> Interactive web calculators and starter scripts on this page are provided for quick estimation, workflow prototyping, and educational demonstration only—not as formal structural design sign-off.
+               </div>
+            </div>
+
+            <h2 class="section__title" id="catalog-title">Script &amp; Tool <span>Directory</span></h2>
+
+            <div class="hub-toolbar">
+               <div class="filter-bar" id="tools-filters" role="group" aria-label="Filter tools by category"></div>
+
+               <div class="search-box">
+                  <i class="ri-search-line" aria-hidden="true"></i>
+                  <input
+                     type="search"
+                     id="tools-search"
+                     class="search-input"
+                     placeholder="Search tools, Python, Revit..."
+                     aria-label="Search tools and scripts"
+                  >
+               </div>
+            </div>
+
+            <p class="hub-count" id="tools-count"></p>
+
+            <div class="hub-grid" id="tools-grid">
+               <noscript>
+                  <p>Enable JavaScript to browse and filter the interactive tool directory.</p>
+               </noscript>
+            </div>
+         </div>
+      </section>
+
+      <!--==================== INTERACTIVE DEMO 1: BEAM QUICK CHECK ====================-->
+      <section class="section" aria-labelledby="beam-demo-title">
+         <div class="container">
+            <div class="interactive-lab" id="demo-beam-calc">
+               <div class="interactive-lab__header">
+                  <div>
+                     <p class="profile-section__eyebrow" style="text-align:left; margin-bottom:.35rem;">Interactive Demo 01</p>
+                     <h2 id="beam-demo-title">Simply Supported Beam Quick Check</h2>
+                  </div>
+                  <span class="status-badge status-badge--live">Live Mechanics Demo</span>
+               </div>
+
+               <div class="interactive-lab__grid">
+                  <form class="lab-controls" id="beam-calc-form">
+                     <div class="lab-field">
+                        <label for="beam-span">Span L (m)</label>
+                        <input type="number" id="beam-span" min="0.5" max="30" step="0.1" value="6.0">
+                     </div>
+                     <div class="lab-field">
+                        <label for="beam-udl">Uniformly Distributed Load w (kN/m)</label>
+                        <input type="number" id="beam-udl" min="0" max="500" step="1" value="18">
+                     </div>
+                     <div class="lab-field">
+                        <label for="beam-point">Midspan Point Load P (kN)</label>
+                        <input type="number" id="beam-point" min="0" max="1000" step="1" value="25">
+                     </div>
+                     <div class="lab-field">
+                        <label for="beam-ei">Flexural Stiffness EI (kNm²)</label>
+                        <input type="number" id="beam-ei" min="500" max="500000" step="500" value="14000">
+                     </div>
+                  </form>
+
+                  <div class="lab-stage">
+                     <div class="lab-metrics">
+                        <div class="lab-metric">
+                           <span>End Reactions RA = RB</span>
+                           <strong id="out-reaction">66.5 kN</strong>
+                        </div>
+                        <div class="lab-metric">
+                           <span>Max Shear Vmax</span>
+                           <strong id="out-shear">66.5 kN</strong>
+                        </div>
+                        <div class="lab-metric">
+                           <span>Max Moment Mmax</span>
+                           <strong id="out-moment">118.5 kNm</strong>
+                        </div>
+                        <div class="lab-metric">
+                           <span>Midspan Deflection</span>
+                           <strong id="out-deflection">7.41 mm</strong>
+                        </div>
+                        <div class="lab-metric">
+                           <span>Span / Deflection</span>
+                           <strong id="out-ratio">L / 810</strong>
+                        </div>
+                     </div>
+
+                     <div class="lab-canvas-box">
+                        <svg id="beam-preview-svg" viewBox="0 0 444 138" role="img" aria-label="Simply supported beam load schematic"></svg>
+                     </div>
+                  </div>
+               </div>
+            </div>
+
+            <!--==================== INTERACTIVE DEMO 2: RC BAR SPACING ====================-->
+            <div class="interactive-lab" id="demo-rebar-calc">
+               <div class="interactive-lab__header">
+                  <div>
+                     <p class="profile-section__eyebrow" style="text-align:left; margin-bottom:.35rem;">Interactive Demo 02</p>
+                     <h2>RC Reinforcement Area &amp; Spacing Helper</h2>
+                  </div>
+                  <span class="status-badge status-badge--live">Live Detailing Helper</span>
+               </div>
+
+               <div class="interactive-lab__grid">
+                  <form class="lab-controls" id="rebar-calc-form">
+                     <div class="lab-field">
+                        <label for="rebar-dia">Bar Diameter (mm)</label>
+                        <select id="rebar-dia">
+                           <option value="10">H10 (10 mm)</option>
+                           <option value="12">H12 (12 mm)</option>
+                           <option value="16" selected>H16 (16 mm)</option>
+                           <option value="20">H20 (20 mm)</option>
+                           <option value="25">H25 (25 mm)</option>
+                           <option value="32">H32 (32 mm)</option>
+                        </select>
+                     </div>
+                     <div class="lab-field">
+                        <label for="rebar-spacing">Centre-to-Centre Spacing (mm)</label>
+                        <input type="number" id="rebar-spacing" min="75" max="400" step="25" value="150">
+                     </div>
+                  </form>
+
+                  <div class="lab-stage">
+                     <div class="lab-metrics">
+                        <div class="lab-metric">
+                           <span>Single Bar Area</span>
+                           <strong id="out-single-area">201 mm²</strong>
+                        </div>
+                        <div class="lab-metric">
+                           <span>Provided Area As</span>
+                           <strong id="out-as-perm">1340 mm²/m</strong>
+                        </div>
+                        <div class="lab-metric">
+                           <span>Bars per Metre</span>
+                           <strong id="out-bars-perm">6.67 bars/m</strong>
+                        </div>
+                     </div>
+
+                     <div class="lab-canvas-box">
+                        <table class="rebar-table">
+                           <thead>
+                              <tr>
+                                 <th>Bar Size</th>
+                                 <th>Nearest Equivalent Spacing (5 mm step)</th>
+                                 <th>Resulting As</th>
+                              </tr>
+                           </thead>
+                           <tbody id="rebar-compare-body"></tbody>
+                        </table>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+   </main>
+
+   <footer class="footer grid">
+      <div class="blob-animate"></div>
+
+      <nav class="footer__nav container" aria-label="Footer navigation">
+         <a href="index.html">Home</a>
+         <a href="index.html#roadmap">Roadmap</a>
+         <a href="index.html#credentials">Credentials</a>
+         <a href="tools.html">Tools</a>
+         <a href="visualisations.html">Visualisations</a>
+         <a href="courses.html">Courses</a>
+         <a href="https://www.linkedin.com/in/alialabdullah993/" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+
+      <div class="footer__copy">All Rights Reserved By <span>Ali Al-Abdullah</span></div>
+      <div class="footer__year">&#169; <span id="footer-year"></span></div>
+   </footer>
+
+   <script src="assets/js/catalog-data.js"></script>
+   <script src="assets/js/hub.js"></script>
+   <script src="assets/js/main.js"></script>
+</body>
+</html>

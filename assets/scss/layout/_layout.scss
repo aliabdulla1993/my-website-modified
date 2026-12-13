@@ -1,0 +1,120 @@
+/*=============== REUSABLE CSS CLASSES ===============*/
+.container{
+   max-width: 1120px;
+   margin-inline: 1.5rem;
+}
+
+.grid{
+   display: grid;
+   gap: 1.5rem;
+}
+
+.section{
+   padding-block: 5rem 1rem;
+
+   &__title{
+      text-align: center;
+      font-size: var(--h1-font-size);
+      margin-bottom: 3rem;
+
+      & span{
+         color: var(--first-color);
+      }
+   }
+}
+
+.main{
+   overflow: hidden;
+}
+
+/*=============== BLOB ===============*/
+/* Blob animate */
+.blob-animate{
+   width: 100px;
+   height: 100px;
+   background: linear-gradient(180deg, 
+               var(--first-color-alt) 20%, 
+               var(--first-color-light) 100%);
+   border-radius: 50%;
+   position: absolute;
+   filter: blur(35px);
+   z-index: -1;
+   animation: animateBlob 5s linear infinite;
+}
+
+@keyframes animateBlob{
+   0%{
+      transform: rotate(0);
+   }
+   100%{
+      transform: rotate(360deg);
+   }
+}
+
+/* Blob */
+.blob{
+   width: 250px;
+   height: 250px;
+   background: linear-gradient(180deg, 
+               var(--first-color) 0%, 
+               var(--first-color-alt) 100%);
+   border-radius: 50%;
+   filter: blur(50px);
+   position: absolute;
+   z-index: -1;
+}
+
+/*=============== CUSTOM CURSOR ===============*/
+body.has-custom-cursor,
+body.has-custom-cursor a,
+body.has-custom-cursor button,
+body.has-custom-cursor [role="button"]{
+   cursor: none;
+}
+
+.cursor{
+   --cursor-scale: 1;
+   position: fixed;
+   top: 0;
+   left: 0;
+   z-index: 9999;
+   width: 24px;
+   height: 24px;
+   border: 1px solid hsla(var(--hue), 85%, 78%, .8);
+   border-radius: 50%;
+   background-color: hsla(var(--hue), 85%, 70%, .16);
+   box-shadow: 0 0 20px hsla(var(--hue), 85%, 65%, .25);
+   mix-blend-mode: screen;
+   opacity: .8;
+   pointer-events: none;
+   transform: translate3d(var(--cursor-x, -100px), var(--cursor-y, -100px), 0) translate(-50%, -50%) scale(var(--cursor-scale));
+   transition: width .16s ease, height .16s ease, background-color .16s ease, border-color .16s ease, opacity .16s ease, transform .1s ease-out;
+   will-change: transform;
+}
+
+.cursor::after{
+   position: absolute;
+   top: 50%;
+   left: 50%;
+   width: 4px;
+   height: 4px;
+   border-radius: 50%;
+   background-color: hsl(var(--hue), 85%, 85%);
+   content: '';
+   transform: translate(-50%, -50%);
+}
+
+.cursor.hide-cursor{
+   opacity: 0;
+}
+
+.cursor.cursor--interactive{
+   width: 38px;
+   height: 38px;
+   background-color: hsla(var(--hue), 85%, 70%, .08);
+   border-color: hsla(var(--hue), 85%, 85%, .95);
+}
+
+.cursor.cursor--pressed{
+   --cursor-scale: .8;
+}
