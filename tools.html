@@ -3,18 +3,18 @@
 <head>
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <meta name="description" content="Engineering scripts, preliminary calculators, Dynamo/Revit templates and AI workflow utilities by Ali Al-Abdullah.">
+   <meta name="description" content="Structure &amp; Signal engineering scripts, preliminary calculators, Dynamo/Revit templates, and AI workflow utilities.">
    <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
    <link rel="stylesheet" href="assets/css/styles.css">
-   <title>Tools &amp; Scripts | Ali Al-Abdullah</title>
+   <title>Engineering Tools &amp; Scripts | Structure &amp; Signal</title>
 </head>
 <body>
    <header class="header" id="header">
       <div class="blob-animate"></div>
 
       <nav class="nav container" aria-label="Primary navigation">
-         <a href="index.html" class="nav__logo">Ali Al-Abdullah</a>
+         <a href="index.html" class="nav__logo">Structure &amp; Signal</a>
 
          <button
             type="button"
@@ -38,10 +38,10 @@
          <div class="nav__menu" id="nav-menu">
             <ul class="nav__list">
                <li><a href="index.html" class="nav__link">Home</a></li>
-               <li><a href="index.html#roadmap" class="nav__link">Roadmap</a></li>
+               <li><a href="about.html" class="nav__link">About</a></li>
                <li><a href="tools.html" class="nav__link active-link" aria-current="page">Tools</a></li>
-               <li><a href="visualisations.html" class="nav__link">Visualisations</a></li>
                <li><a href="courses.html" class="nav__link">Courses</a></li>
+               <li><a href="blogs.html" class="nav__link">Blogs</a></li>
                <li><a href="index.html#contact" class="nav__link">Contact</a></li>
             </ul>
          </div>
@@ -54,7 +54,7 @@
             <p class="profile-section__eyebrow">Engineering utilities &amp; automation</p>
             <h1 class="section__title">Tools &amp; <span>Scripts</span></h1>
             <p class="page-hero__lead">
-               A modular hub for preliminary structural calculators, Python and Dynamo BIM utilities, and applied AI workflow templates. Add new tools anytime by appending an entry to <code>assets/js/catalog-data.js</code>.
+               A modular hub for preliminary structural calculators, Python and Dynamo BIM utilities, and applied AI workflow templates.
             </p>
             <div class="page-hero__actions">
                <a href="#demo-beam-calc" class="button">
@@ -226,6 +226,89 @@
                   </div>
                </div>
             </div>
+
+            <div class="interactive-lab" id="python-beam-demo">
+               <div class="interactive-lab__header">
+                  <div>
+                     <p class="profile-section__eyebrow" style="text-align:left; margin-bottom:.35rem;">Python-backed starter</p>
+                     <h2 id="python-beam-title">Simply Supported Beam (Full-Span UDL)</h2>
+                  </div>
+                  <span class="status-badge status-badge--starter">FastAPI · Python</span>
+               </div>
+
+               <p class="hub-card__summary">
+                  Enter a beam span, uniformly distributed load, elastic modulus, and second moment of area. The calculation runs through the Python service.
+               </p>
+
+               <div class="interactive-lab__grid">
+                  <form class="lab-controls" id="python-beam-form" aria-labelledby="python-beam-title">
+                     <div class="lab-field">
+                        <label for="python-beam-span">Span L (m)</label>
+                        <input type="number" id="python-beam-span" name="span_m" min="0.1" max="200" step="0.1" value="6" required>
+                     </div>
+                     <div class="lab-field">
+                        <label for="python-beam-udl">Full-span UDL w (kN/m)</label>
+                        <input type="number" id="python-beam-udl" name="udl_kn_per_m" min="0" max="10000" step="0.1" value="18" required>
+                     </div>
+                     <div class="lab-field">
+                        <label for="python-beam-modulus">Elastic modulus E (GPa)</label>
+                        <input type="number" id="python-beam-modulus" name="elastic_modulus_gpa" min="0.1" max="1000" step="0.1" value="30" required>
+                     </div>
+                     <div class="lab-field">
+                        <label for="python-beam-inertia">Second moment of area I (mm⁴)</label>
+                        <input type="number" id="python-beam-inertia" name="second_moment_mm4" min="1000" max="1000000000000000" step="any" value="800000000" required>
+                     </div>
+                     <button type="submit" class="button">
+                        Calculate with Python <i class="ri-calculator-line" aria-hidden="true"></i>
+                     </button>
+                     <p class="hub-card__note" id="python-beam-status" role="status" aria-live="polite" aria-atomic="true">
+                        Ready. Submit the inputs to calculate.
+                     </p>
+                  </form>
+
+                  <div class="lab-stage">
+                     <div class="lab-metrics" aria-label="Python beam calculation results">
+                        <div class="lab-metric">
+                           <span>Reaction at each support</span>
+                           <strong id="python-beam-reaction">—</strong>
+                        </div>
+                        <div class="lab-metric">
+                           <span>Maximum shear</span>
+                           <strong id="python-beam-shear">—</strong>
+                        </div>
+                        <div class="lab-metric">
+                           <span>Maximum bending moment</span>
+                           <strong id="python-beam-moment">—</strong>
+                        </div>
+                        <div class="lab-metric">
+                           <span>Midspan deflection</span>
+                           <strong id="python-beam-deflection">—</strong>
+                        </div>
+                        <div class="lab-metric">
+                           <span>Span / deflection</span>
+                           <strong id="python-beam-ratio">—</strong>
+                        </div>
+                     </div>
+                     <p class="hub-card__note">
+                        Assumes a prismatic, simply supported beam with constant E and I, small elastic deflection, and a UDL over the full span. Excludes point loads, self-weight, shear deformation, load combinations, and design factors. Preliminary and educational only—not for design sign-off.
+                     </p>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <section class="section" id="custom-tests-section" aria-labelledby="custom-tests-title">
+         <div class="container">
+            <h2 class="section__title" id="custom-tests-title">Interactive <span>Checks</span></h2>
+            <p class="page-hero__lead">
+               Focused preliminary checks with clearly stated inputs and assumptions.
+            </p>
+            <div id="custom-tests-container">
+               <noscript>
+                  <p>Enable JavaScript to use the interactive engineering checks.</p>
+               </noscript>
+            </div>
          </div>
       </section>
    </main>
@@ -235,11 +318,10 @@
 
       <nav class="footer__nav container" aria-label="Footer navigation">
          <a href="index.html">Home</a>
-         <a href="index.html#roadmap">Roadmap</a>
-         <a href="index.html#credentials">Credentials</a>
+         <a href="about.html">About</a>
          <a href="tools.html">Tools</a>
-         <a href="visualisations.html">Visualisations</a>
          <a href="courses.html">Courses</a>
+         <a href="blogs.html">Blogs</a>
          <a href="https://www.linkedin.com/in/alialabdullah993/" target="_blank" rel="noopener">LinkedIn</a>
       </nav>
 

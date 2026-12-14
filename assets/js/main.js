@@ -159,6 +159,7 @@ if (textYear) {
 /*=============== SCROLL SECTIONS ACTIVE LINK (HOME SECTIONS ONLY) ===============*/
 const homeSections = document.querySelectorAll('main > section[id]');
 const isHomePage = Boolean(document.getElementById('home'));
+const isProfilePage = Boolean(document.getElementById('about-profile'));
 
 if (isHomePage && homeSections.length) {
    const scrollActive = () => {
@@ -177,19 +178,21 @@ if (isHomePage && homeSections.length) {
 }
 
 /*=============== SCROLL REVEAL ANIMATION ===============*/
-if (!prefersReducedMotion && typeof ScrollReveal !== 'undefined' && isHomePage) {
+if (!prefersReducedMotion && typeof ScrollReveal !== 'undefined' && (isHomePage || isProfilePage)) {
    const sr = ScrollReveal({
       origin: 'top',
-      distance: '28px',
-      duration: 850,
-      delay: 100,
+      distance: '16px',
+      duration: 480,
+      delay: 0,
    });
 
-   sr.reveal('.home__image, .work__container, .contact__container');
-   sr.reveal('.home__data', { delay: 180, origin: 'bottom' });
-   sr.reveal('.home__info', { delay: 260, origin: 'bottom' });
-   sr.reveal('.home__social', { delay: 340 });
-   sr.reveal('.about__data', { origin: 'left' });
-   sr.reveal('.about__highlights', { origin: 'right' });
-   sr.reveal('.hub-portal__card', { interval: 100 });
+   if (isHomePage) {
+      sr.reveal('.page-hero__inner, .contact__container');
+      sr.reveal('.hub-portal__card', { interval: 70, distance: '12px' });
+   }
+
+   if (isProfilePage) {
+      sr.reveal('.about-profile__portrait', { origin: 'left' });
+      sr.reveal('.about__data', { origin: 'right' });
+   }
 }

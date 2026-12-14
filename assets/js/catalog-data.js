@@ -13,7 +13,7 @@
 
   3) ADD A BLOG POST:
      Add one object to `SITE_DATA.blogs` with `title`, `category`, `date`,
-     `readTime`, `summary`, and `paragraphs` array.
+     `readTime`, `summary`, and a `sections` array with the full article text.
 =============================================================================*/
 window.SITE_DATA = {
    tools: [
@@ -113,8 +113,8 @@ As_per_m   = As_per_bar * (1000 / s)`
       {
          id: "pad-bearing-test",
          title: "Concentric Pad Footing Bearing Pressure Test",
-         badge: "Auto-Rendered Test",
-         description: "Illustrative check for gross bearing pressure q = (N + W_pad) / (B × L). Add more tests in catalog-data.js using this exact structure.",
+         badge: "Interactive Check",
+         description: "Illustrative check for gross bearing pressure q = (N + W_pad) / (B × L).",
          inputs: [
             { id: "N", label: "Column Axial Load N (kN)", default: 450, min: 10, max: 10000, step: 10 },
             { id: "B", label: "Pad Width B (m)", default: 2.0, min: 0.5, max: 10, step: 0.1 },
@@ -139,7 +139,7 @@ As_per_m   = As_per_bar * (1000 / s)`
       {
          id: "concrete-carbon-test",
          title: "Concrete Volume & Embodied Carbon Estimator",
-         badge: "Auto-Rendered Test",
+         badge: "Interactive Check",
          description: "Quick conceptual comparison of structural element volume and indicative embodied carbon (A1–A3) across concrete mix replacement assumptions.",
          inputs: [
             { id: "vol", label: "Concrete Volume (m³)", default: 45, min: 1, max: 5000, step: 1 },
@@ -203,9 +203,8 @@ As_per_m   = As_per_bar * (1000 / s)`
          title: "Practical Eurocode 2 RC Workflows for Infrastructure",
          track: "Eurocodes & Design Workflows",
          level: "Intermediate",
-         status: "Starter Outline",
-         duration: "5 Modules",
          summary: "From basis of design and exposure classes to flexural design, shear, crack-width control, and buildable reinforcement detailing for civil and water structures.",
+         videoUrl: "",
          modules: [
             "01 · Basis of Design, Load Combinations & Exposure Classes",
             "02 · Flexural Sizing & Redistribution in Slabs and Walls",
@@ -219,9 +218,8 @@ As_per_m   = As_per_bar * (1000 / s)`
          title: "Foundations, Retaining Structures & Temporary Works",
          track: "Structural Engineering",
          level: "Intermediate",
-         status: "In Preparation",
-         duration: "4 Modules",
          summary: "Connecting permanent structural design with excavation support, propping sequences, CDM 2015 risk reduction, and practical site constructability.",
+         videoUrl: "",
          modules: [
             "01 · Ground Investigation Inputs & Bearing Interfaces",
             "02 · Retaining Wall Stability & Water Pressure Effects",
@@ -234,9 +232,8 @@ As_per_m   = As_per_bar * (1000 / s)`
          title: "Python & Dynamo Automation for Structural BIM",
          track: "Python, Dynamo & AI Automation",
          level: "Beginner to Intermediate",
-         status: "Starter Outline",
-         duration: "4 Modules",
          summary: "Hands-on engineering automation covering repeatable Dynamo graphs, Python nodes with the Revit API, parameter QA checks, and clean schedule exports.",
+         videoUrl: "",
          modules: [
             "01 · Structuring Maintainable Dynamo Graphs for Teams",
             "02 · Python Nodes & Revit Element Collectors",
@@ -249,9 +246,8 @@ As_per_m   = As_per_bar * (1000 / s)`
          title: "Applied AI & Python Utilities for Civil & Structural Engineers",
          track: "Python, Dynamo & AI Automation",
          level: "All Levels",
-         status: "Planned",
-         duration: "4 Modules",
          summary: "Bridging postgraduate Computer Science with AI into transparent, verifiable engineering workflows—covering structured extraction, data checks, and guardrails.",
+         videoUrl: "",
          modules: [
             "01 · Where Deterministic Scripts Beat Probabilistic AI (and Vice Versa)",
             "02 · Parsing Engineering Schedules & Technical Notes with Python",
@@ -267,7 +263,7 @@ As_per_m   = As_per_bar * (1000 / s)`
          id: "deterministic-python-vs-ai",
          title: "Where Deterministic Python Scripts Beat Probabilistic AI in Structural Design",
          category: "AI & Python",
-         date: "Starter Note",
+         date: "2026-12-14",
          readTime: "4 min read",
          tags: ["Python", "AI", "Technical Review"],
          summary: "Why repeatable engineering checks, quantity schedules, and BIM QA belong in deterministic code, while AI adds value in structuring notes and accelerating documentation review.",
@@ -286,7 +282,7 @@ As_per_m   = As_per_bar * (1000 / s)`
          id: "buildable-rc-water-structures",
          title: "Bridging Eurocode 2 Calculations and Buildable RC Detailing in Water Infrastructure",
          category: "Structural Engineering",
-         date: "Starter Note",
+         date: "2026-12-14",
          readTime: "5 min read",
          tags: ["RC Design", "Eurocodes", "CADS RC / PowerRebar"],
          summary: "Practical notes from designing water-retaining tanks and treatment structures—aligning crack-width control, bar congestion, and construction joints early in the BIM model.",
@@ -305,7 +301,7 @@ As_per_m   = As_per_bar * (1000 / s)`
          id: "dynamo-qa-workflows",
          title: "Small Dynamo & Python Habits That Save Hours in Multidisciplinary BIM Coordination",
          category: "BIM & Automation",
-         date: "Starter Note",
+         date: "2026-12-14",
          readTime: "3 min read",
          tags: ["Dynamo", "Revit", "BIM Coordination"],
          summary: "How lightweight parameter audits and consistent schedule exports prevent late-stage drawing revisions across large infrastructure programmes.",

@@ -172,7 +172,7 @@
          <article class="interactive-lab" id="test-${escapeHtml(test.id)}">
             <div class="interactive-lab__header">
                <div>
-                  <p class="profile-section__eyebrow" style="text-align:left; margin-bottom:.35rem;">Declarative Test Engine</p>
+                  <p class="profile-section__eyebrow" style="text-align:left; margin-bottom:.35rem;">Interactive Check</p>
                   <h3>${escapeHtml(test.title)}</h3>
                </div>
                <span class="status-badge status-badge--live">${escapeHtml(test.badge || 'Interactive Test')}</span>
@@ -349,6 +349,114 @@
       rebarForm.addEventListener('input', updateRebarDemo);
       rebarForm.addEventListener('change', updateRebarDemo);
       updateRebarDemo();
+   }
+
+   /*-----------------------------------------------------------------------
+     1D. PYTHON-BACKED BEAM UDL EXAMPLE (tools.html)
+   -----------------------------------------------------------------------*/
+   const pythonBeamForm = document.getElementById('python-beam-form');
+   if (pythonBeamForm) {
+      const pythonBeamStatus = document.getElementById('python-beam-status');
+      const pythonBeamOutputs = {
+         reaction: document.getElementById('python-beam-reaction'),
+         shear: document.getElementById('python-beam-shear'),
+         moment: document.getElementById('python-beam-moment'),
+         deflection: document.getElementById('python-beam-deflection'),
+         ratio: document.getElementById('python-beam-ratio')
+      };
+      const pythonBeamSubmit = pythonBeamForm.querySelector('button[type="submit"]');
+      const apiBase = String(window.ENGINEERING_API_BASE || 'http://127.0.0.1:8000').replace(/\/+$/, '');
+
+      const getApiErrorMessage = (payload, statusCode) => {
+         const detail = payload && payload.detail;
+         if (typeof detail === 'string') return `Calculation rejected: ${detail}`;
+         if (Array.isArray(detail)) {
+            const messages = detail
+               .map(item => item && typeof item.msg === 'string' ? item.msg : '')
+               .filter(Boolean);
+            if (messages.length) return `Please check the inputs: ${messages.join('; ')}`;
+         }
+         return `The Python backend returned an unexpected response (HTTP ${statusCode}).`;
+      };
+
+      pythonBeamForm.addEventListener('submit', async (event) => {
+         event.preventDefault();
+
+         const requestBody = {
+            span_m: Number(document.getElementById('python-beam-span').value),
+            udl_kn_per_m: Number(document.getElementById('python-beam-udl').value),
+            elastic_modulus_gpa: Number(document.getElementById('python-beam-modulus').value),
+            second_moment_mm4: Number(document.getElementById('python-beam-inertia').value)
+         };
+         if (!Object.values(requestBody).every(Number.isFinite)) {
+            pythonBeamStatus.textContent = 'Enter a valid number in each field before calculating.';
+            return;
+         }
+
+         Object.values(pythonBeamOutputs).forEach(output => {
+            output.textContent = '—';
+         });
+         pythonBeamStatus.textContent = 'Calculating with the Python service…';
+         pythonBeamSubmit.disabled = true;
+
+         const controller = new AbortController();
+         const timeoutId = window.setTimeout(() => controller.abort(), 15000);
+         try {
+            let response;
+            try {
+               response = await fetch(`${apiBase}/api/calculate/beam-udl`, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify(requestBody),
+                  signal: controller.signal
+               });
+            } catch (error) {
+               if (error && error.name === 'AbortError') {
+                  throw new Error('The calculation request timed out. Please try again shortly.');
+               }
+               throw new Error('The Python calculation service is unavailable. Please try again later.');
+            }
+
+            let result;
+            try {
+               result = await response.json();
+            } catch {
+               throw new Error('The Python backend returned an unreadable response. Please retry or check the service.');
+            }
+            if (!response.ok) {
+               throw new Error(getApiErrorMessage(result, response.status));
+            }
+
+            const numericResults = [
+               result.reaction_each_support_kn,
+               result.maximum_shear_kn,
+               result.maximum_moment_knm,
+               result.midspan_deflection_mm
+            ];
+            if (
+               !numericResults.every(Number.isFinite)
+               || !(result.span_deflection_ratio === null || Number.isFinite(result.span_deflection_ratio))
+            ) {
+               throw new Error('The Python backend response did not contain valid calculation results.');
+            }
+
+            pythonBeamOutputs.reaction.textContent = `${result.reaction_each_support_kn.toFixed(2)} kN`;
+            pythonBeamOutputs.shear.textContent = `${result.maximum_shear_kn.toFixed(2)} kN`;
+            pythonBeamOutputs.moment.textContent = `${result.maximum_moment_knm.toFixed(2)} kNm`;
+            pythonBeamOutputs.deflection.textContent = `${result.midspan_deflection_mm.toFixed(3)} mm`;
+            pythonBeamOutputs.ratio.textContent = result.span_deflection_ratio === null
+               ? 'No deflection'
+               : `L / ${Math.round(result.span_deflection_ratio)}`;
+            pythonBeamStatus.textContent = 'Calculation complete. Review the assumptions before using these preliminary results.';
+         } catch (error) {
+            pythonBeamStatus.textContent = error instanceof Error
+               ? error.message
+               : 'The calculation failed unexpectedly. Please retry.';
+         } finally {
+            window.clearTimeout(timeoutId);
+            pythonBeamSubmit.disabled = false;
+         }
+      });
    }
 
    /*--------------------------------------------------------------------------
@@ -765,6 +873,70 @@
       let activeTrack = 'All Tracks';
       const tracks = ['All Tracks', ...new Set(data.courses.map(c => c.track))];
 
+      const renderCourseVideo = (course) => {
+         if (!course.videoUrl) return '';
+
+         let videoURL;
+         try {
+            videoURL = new URL(course.videoUrl);
+         } catch {
+            return '<p class="hub-card__note" role="alert">The course video URL must be a valid HTTPS address.</p>';
+         }
+
+         if (videoURL.protocol !== 'https:') {
+            return '<p class="hub-card__note" role="alert">The course video URL must use HTTPS.</p>';
+         }
+
+         const host = videoURL.hostname.toLowerCase();
+         let embedURL = null;
+
+         if (host === 'youtu.be') {
+            const shortId = videoURL.pathname.match(/^\/([A-Za-z0-9_-]{11})\/?$/);
+            if (shortId) embedURL = `https://www.youtube-nocookie.com/embed/${shortId[1]}`;
+         } else if ([
+            'youtube.com',
+            'www.youtube.com',
+            'm.youtube.com',
+            'youtube-nocookie.com',
+            'www.youtube-nocookie.com'
+         ].includes(host)) {
+            const embedPath = videoURL.pathname.match(/^\/(?:embed|shorts)\/([A-Za-z0-9_-]{11})\/?$/);
+            const videoId = videoURL.searchParams.get('v') || (embedPath && embedPath[1]);
+            if (videoId && /^[A-Za-z0-9_-]{11}$/.test(videoId)) {
+               embedURL = `https://www.youtube-nocookie.com/embed/${videoId}`;
+            }
+         } else if (host === 'vimeo.com' || host === 'www.vimeo.com') {
+            const vimeoId = videoURL.pathname.match(/^\/(\d+)\/?$/);
+            if (vimeoId) embedURL = `https://player.vimeo.com/video/${vimeoId[1]}`;
+         } else if (host === 'player.vimeo.com') {
+            const vimeoId = videoURL.pathname.match(/^\/video\/(\d+)\/?$/);
+            if (vimeoId) embedURL = `https://player.vimeo.com/video/${vimeoId[1]}`;
+         }
+
+         if (!embedURL) {
+            return `
+               <div class="hub-card__actions">
+                  <a class="hub-action-btn" href="${escapeHtml(videoURL.href)}" target="_blank" rel="noopener noreferrer">
+                     Open course video <i class="ri-external-link-line" aria-hidden="true"></i>
+                  </a>
+               </div>
+            `;
+         }
+
+         return `
+            <div class="course-video">
+               <iframe
+                  src="${embedURL}"
+                  title="${escapeHtml(course.title)} video"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+               ></iframe>
+            </div>
+         `;
+      };
+
       coursesFilterBar.innerHTML = tracks.map(track => `
          <button
             type="button"
@@ -783,17 +955,17 @@
             <article class="hub-card course-card">
                <div class="hub-card__top">
                   <span class="hub-card__category">${escapeHtml(course.track)}</span>
-                  <span class="status-badge ${badgeClass(course.status)}">${escapeHtml(course.status)}</span>
+                  <span class="status-badge status-badge--starter">${escapeHtml(course.level)}</span>
                </div>
                <h3 class="hub-card__title">${escapeHtml(course.title)}</h3>
                <p class="course-card__meta">
-                  <span><i class="ri-bar-chart-line" aria-hidden="true"></i> ${escapeHtml(course.level)}</span>
-                  <span><i class="ri-stack-line" aria-hidden="true"></i> ${escapeHtml(course.duration)}</span>
+                  <span><i class="ri-stack-line" aria-hidden="true"></i> ${(course.modules || []).length} modules</span>
                </p>
                <p class="hub-card__summary">${escapeHtml(course.summary)}</p>
+               ${renderCourseVideo(course)}
                <div class="hub-card__actions">
                   <button type="button" class="hub-action-btn js-toggle-syllabus" aria-expanded="false" data-syllabus-id="syllabus-${escapeHtml(course.id)}">
-                     <span>View module outline</span>
+                     <span>View syllabus</span>
                      <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
                   </button>
                </div>
@@ -831,17 +1003,53 @@
 
          btn.setAttribute('aria-expanded', String(isHidden));
          const label = btn.querySelector('span');
-         if (label) label.textContent = isHidden ? 'Hide module outline' : 'View module outline';
+         if (label) label.textContent = isHidden ? 'Hide syllabus' : 'View syllabus';
       });
 
       renderCourses();
    }
-})();
 
 
    /*--------------------------------------------------------------------------
      4. BLOGS & TECHNICAL NOTES HUB (blogs.html)
    --------------------------------------------------------------------------*/
+   const blogPosts = (Array.isArray(data.blogs) ? data.blogs : [])
+      .slice()
+      .sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0));
+   const formatBlogDate = (value) => {
+      const date = new Date(`${value}T00:00:00`);
+      return Number.isNaN(date.getTime())
+         ? value
+         : new Intl.DateTimeFormat('en-GB', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+         }).format(date);
+   };
+
+   const featuredBlogsGrid = document.getElementById('featured-blogs-grid');
+   if (featuredBlogsGrid) {
+      const featuredPosts = blogPosts.slice(0, 3);
+      featuredBlogsGrid.innerHTML = featuredPosts.length
+         ? featuredPosts.map(post => `
+            <article class="hub-card">
+               <div class="hub-card__top">
+                  <span class="hub-card__category">${escapeHtml(post.category)}</span>
+                  <span class="status-badge status-badge--starter">${escapeHtml(post.readTime)}</span>
+               </div>
+               <h3 class="hub-card__title">${escapeHtml(post.title)}</h3>
+               <p class="hub-card__meta-line">${escapeHtml(formatBlogDate(post.date))}</p>
+               <p class="hub-card__summary">${escapeHtml(post.summary)}</p>
+               <div class="hub-card__actions">
+                  <a class="hub-action-btn hub-action-btn--primary" href="blogs.html#post-${encodeURIComponent(post.id)}">
+                     Read article <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                  </a>
+               </div>
+            </article>
+         `).join('')
+         : '<div class="hub-empty"><p>No articles published yet.</p></div>';
+   }
+
    const blogsGrid = document.getElementById('blogs-grid');
    const blogsFilterBar = document.getElementById('blogs-filters');
    const blogsSearch = document.getElementById('blogs-search');
@@ -850,9 +1058,14 @@
    if (blogsGrid && blogsFilterBar) {
       let activeBlogCategory = 'All';
       let blogQuery = '';
-      let activePostId = (data.blogs && data.blogs[0]) ? data.blogs[0].id : null;
+      const requestedPostId = location.hash.startsWith('#post-')
+         ? location.hash.slice('#post-'.length)
+         : null;
+      let activePostId = blogPosts.some(post => post.id === requestedPostId)
+         ? requestedPostId
+         : null;
 
-      const blogCats = ['All', ...new Set((data.blogs || []).map(b => b.category))];
+      const blogCats = ['All', ...new Set(blogPosts.map(post => post.category))];
 
       blogsFilterBar.innerHTML = blogCats.map(cat => `
          <button
@@ -865,7 +1078,7 @@
 
       const renderBlogReader = (postId) => {
          if (!blogReader) return;
-         const post = (data.blogs || []).find(b => b.id === postId);
+         const post = blogPosts.find(b => b.id === postId);
          if (!post) {
             blogReader.setAttribute('hidden', '');
             return;
@@ -877,11 +1090,13 @@
                <div>
                   <span class="hub-card__category">${escapeHtml(post.category)}</span>
                   <h2 class="blog-reader__title">${escapeHtml(post.title)}</h2>
-                  <p class="blog-reader__meta">${escapeHtml(post.date)} · ${escapeHtml(post.readTime)}</p>
+                  <p class="blog-reader__meta">${escapeHtml(formatBlogDate(post.date))} · ${escapeHtml(post.readTime)}</p>
                </div>
-               <ul class="hub-card__tags">
-                  ${(post.tags || []).map(t => `<li class="hub-tag">${escapeHtml(t)}</li>`).join('')}
-               </ul>
+               ${(post.tags || []).length ? `
+                  <ul class="hub-card__tags">
+                     ${post.tags.map(t => `<li class="hub-tag">${escapeHtml(t)}</li>`).join('')}
+                  </ul>
+               ` : ''}
             </div>
             <div class="blog-reader__body">
                <p><strong>${escapeHtml(post.summary)}</strong></p>
@@ -895,9 +1110,12 @@
 
       const renderBlogs = () => {
          const q = blogQuery.trim().toLowerCase();
-         const filtered = (data.blogs || []).filter(post => {
+         const filtered = blogPosts.filter(post => {
             const matchCat = activeBlogCategory === 'All' || post.category === activeBlogCategory;
-            const haystack = `${post.title} ${post.category} ${post.summary} ${(post.tags || []).join(' ')}`.toLowerCase();
+            const articleText = (post.sections || [])
+               .map(section => `${section.heading} ${section.body}`)
+               .join(' ');
+            const haystack = `${post.title} ${post.category} ${post.summary} ${(post.tags || []).join(' ')} ${articleText}`.toLowerCase();
             const matchSearch = !q || haystack.includes(q);
             return matchCat && matchSearch;
          });
@@ -918,7 +1136,7 @@
                   <span class="status-badge status-badge--starter">${escapeHtml(post.readTime)}</span>
                </div>
                <h3 class="hub-card__title">${escapeHtml(post.title)}</h3>
-               <p class="hub-card__meta-line">${escapeHtml(post.date)}</p>
+               <p class="hub-card__meta-line">${escapeHtml(formatBlogDate(post.date))}</p>
                <p class="hub-card__summary">${escapeHtml(post.summary)}</p>
                <ul class="hub-card__tags">
                   ${(post.tags || []).map(tag => `<li class="hub-tag">${escapeHtml(tag)}</li>`).join('')}
@@ -955,10 +1173,24 @@
          const btn = event.target.closest('.js-read-post');
          if (!btn) return;
          renderBlogReader(btn.dataset.postId);
-         if (blogReader) blogReader.scrollIntoView({ behavior: 'smooth', block: 'start' });
+         history.replaceState(null, '', `#post-${encodeURIComponent(btn.dataset.postId)}`);
+         if (blogReader) {
+            blogReader.scrollIntoView({
+               behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+               block: 'start'
+            });
+         }
       });
 
       renderBlogs();
-      if (activePostId) renderBlogReader(activePostId);
+      if (activePostId && blogReader) {
+         renderBlogReader(activePostId);
+         requestAnimationFrame(() => {
+            blogReader.scrollIntoView({
+               behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+               block: 'start'
+            });
+         });
+      }
    }
 })();

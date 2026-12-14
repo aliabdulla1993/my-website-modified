@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <meta name="description" content="Structure &amp; Signal articles on structural engineering, Python tools, digital delivery, and applied AI.">
+   <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+   <link rel="stylesheet" href="assets/css/styles.css">
+   <title>Engineering Blogs &amp; Notes | Structure &amp; Signal</title>
+</head>
+<body>
+   <header class="header" id="header">
+      <div class="blob-animate"></div>
+      <nav class="nav container" aria-label="Primary navigation">
+         <a href="index.html" class="nav__logo">Structure &amp; Signal</a>
+         <button
+            type="button"
+            class="nav__toggle"
+            id="nav-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="nav-menu"
+         >
+            <svg class="nav__icon-open" viewBox="0 0 24 24" aria-hidden="true">
+               <line x1="4" y1="7" x2="20" y2="7"></line>
+               <line x1="4" y1="12" x2="20" y2="12"></line>
+               <line x1="8" y1="17" x2="20" y2="17"></line>
+            </svg>
+            <svg class="nav__icon-close" viewBox="0 0 24 24" aria-hidden="true">
+               <line x1="6" y1="6" x2="18" y2="18"></line>
+               <line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
+         </button>
+         <div class="nav__menu" id="nav-menu">
+            <ul class="nav__list">
+               <li><a href="index.html" class="nav__link">Home</a></li>
+               <li><a href="about.html" class="nav__link">About</a></li>
+               <li><a href="tools.html" class="nav__link">Tools</a></li>
+               <li><a href="courses.html" class="nav__link">Courses</a></li>
+               <li><a href="blogs.html" class="nav__link active-link" aria-current="page">Blogs</a></li>
+               <li><a href="index.html#contact" class="nav__link">Contact</a></li>
+            </ul>
+         </div>
+      </nav>
+   </header>
+
+   <main class="main">
+      <section class="page-hero section">
+         <div class="page-hero__inner container">
+            <p class="profile-section__eyebrow">Structural engineering · Python · Applied AI</p>
+            <h1 class="section__title">Engineering <span>Blogs &amp; Notes</span></h1>
+            <p class="page-hero__lead">
+               Practical perspectives on structural design, digital delivery, Python workflows, and applied AI.
+            </p>
+         </div>
+      </section>
+
+      <section class="section" aria-labelledby="blog-library-title">
+         <div class="container">
+            <h2 class="section__title" id="blog-library-title">Article <span>Library</span></h2>
+
+            <div class="hub-toolbar">
+               <div class="filter-bar" id="blogs-filters" role="group" aria-label="Filter articles by category"></div>
+               <div class="search-box">
+                  <i class="ri-search-line" aria-hidden="true"></i>
+                  <input
+                     type="search"
+                     id="blogs-search"
+                     class="search-input"
+                     placeholder="Search articles..."
+                     aria-label="Search articles"
+                  >
+               </div>
+            </div>
+
+            <div class="hub-grid" id="blogs-grid">
+               <noscript>
+                  <p>Enable JavaScript to browse the article library.</p>
+               </noscript>
+            </div>
+
+            <article class="blog-reader" id="blog-reader" hidden tabindex="-1" aria-live="polite"></article>
+         </div>
+      </section>
+   </main>
+
+   <footer class="footer grid">
+      <div class="blob-animate"></div>
+      <nav class="footer__nav container" aria-label="Footer navigation">
+         <a href="index.html">Home</a>
+         <a href="about.html">About</a>
+         <a href="tools.html">Tools</a>
+         <a href="courses.html">Courses</a>
+         <a href="blogs.html">Blogs</a>
+         <a href="https://www.linkedin.com/in/alialabdullah993/" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+      <div class="footer__copy">All Rights Reserved By <span>Ali Al-Abdullah</span></div>
+      <div class="footer__year">&#169; <span id="footer-year"></span></div>
+   </footer>
+
+   <script src="assets/js/catalog-data.js"></script>
+   <script src="assets/js/hub.js"></script>
+   <script src="assets/js/main.js"></script>
+</body>
+</html>
