@@ -3,18 +3,19 @@
 <head>
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <meta name="description" content="Structure &amp; Signal engineering scripts, preliminary calculators, Dynamo/Revit templates, and AI workflow utilities.">
-   <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+   <meta name="description" content="Code &amp; Concrete engineering scripts, preliminary calculators, Dynamo/Revit templates, and AI workflow utilities.">
+   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
-   <link rel="stylesheet" href="assets/css/styles.css">
-   <title>Engineering Tools &amp; Scripts | Structure &amp; Signal</title>
+   <link rel="stylesheet" href="assets/css/styles.css?v=showcase-1">
+   <title>Engineering Tools &amp; Scripts | Code &amp; Concrete</title>
 </head>
 <body>
+   <a class="skip-link" href="#main-content">Skip to content</a>
    <header class="header" id="header">
       <div class="blob-animate"></div>
 
       <nav class="nav container" aria-label="Primary navigation">
-         <a href="index.html" class="nav__logo">Structure &amp; Signal</a>
+         <a href="index.html" class="nav__logo">Code <span>&amp;</span> Concrete</a>
 
          <button
             type="button"
@@ -48,20 +49,20 @@
       </nav>
    </header>
 
-   <main class="main">
+   <main class="main" id="main-content">
       <section class="page-hero section">
          <div class="page-hero__inner container">
             <p class="profile-section__eyebrow">Engineering utilities &amp; automation</p>
             <h1 class="section__title">Tools &amp; <span>Scripts</span></h1>
             <p class="page-hero__lead">
-               A modular hub for preliminary structural calculators, Python and Dynamo BIM utilities, and applied AI workflow templates.
+               Python and BIM automation starters, practical scripts, and applied AI workflow templates.
             </p>
             <div class="page-hero__actions">
-               <a href="#demo-beam-calc" class="button">
-                  Try Beam Quick Check <i class="ri-calculator-line" aria-hidden="true"></i>
+               <a href="#catalog-title" class="button">
+                  Browse the directory <i class="ri-arrow-down-line" aria-hidden="true"></i>
                </a>
-               <a href="#demo-rebar-calc" class="button--ghost">
-                  RC Bar Spacing Helper <i class="ri-grid-line" aria-hidden="true"></i>
+               <a href="index.html#projects" class="button--ghost">
+                  Explore automation projects <i class="ri-arrow-right-line" aria-hidden="true"></i>
                </a>
             </div>
          </div>
@@ -72,7 +73,7 @@
             <div class="disclaimer-banner" role="note">
                <i class="ri-information-line" aria-hidden="true"></i>
                <div>
-                  <strong>Preliminary &amp; Educational Use:</strong> Interactive web calculators and starter scripts on this page are provided for quick estimation, workflow prototyping, and educational demonstration only—not as formal structural design sign-off.
+                  <strong>Preliminary &amp; Educational Use:</strong> Starter scripts are for workflow prototyping and education, not design sign-off. Engineering calculators are temporarily hidden pending independent verification.
                </div>
             </div>
 
@@ -104,7 +105,7 @@
       </section>
 
       <!--==================== INTERACTIVE DEMO 1: BEAM QUICK CHECK ====================-->
-      <section class="section" aria-labelledby="beam-demo-title">
+      <section class="section" aria-labelledby="beam-demo-title" hidden>
          <div class="container">
             <div class="interactive-lab" id="demo-beam-calc">
                <div class="interactive-lab__header">
@@ -298,7 +299,7 @@
          </div>
       </section>
 
-      <section class="section" id="custom-tests-section" aria-labelledby="custom-tests-title">
+      <section class="section" id="custom-tests-section" aria-labelledby="custom-tests-title" hidden>
          <div class="container">
             <h2 class="section__title" id="custom-tests-title">Interactive <span>Checks</span></h2>
             <p class="page-hero__lead">
@@ -329,8 +330,8 @@
       <div class="footer__year">&#169; <span id="footer-year"></span></div>
    </footer>
 
-   <script src="assets/js/catalog-data.js"></script>
-   <script src="assets/js/hub.js"></script>
+   <script src="assets/js/catalog-data.js?v=showcase-2"></script>
+   <script src="assets/js/hub.js?v=showcase-1"></script>
    <script src="assets/js/main.js"></script>
 </body>
 </html>

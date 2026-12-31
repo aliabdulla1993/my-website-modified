@@ -1,11 +1,10 @@
 /*=============================================================================
-  CONTENT REGISTRY — EASY-ADD TOOLS, PYTHON SCRIPTS, TESTS & BLOGS
+  CONTENT REGISTRY — PROJECTS, TOOLS, TESTS & BLOGS
   ---------------------------------------------------------------------------
   1) ADD A PYTHON SCRIPT:
      Drop your .py file in `scripts/` (e.g. `scripts/my_check.py`) and add
-     one object to `SITE_DATA.tools` with `scriptFile: "scripts/my_check.py"`.
-     The site automatically renders the card, Download .py button, and
-     live code preview.
+     one object to `SITE_DATA.projects`. The homepage showcase and Tools
+     directory both use that entry. See HOW-TO-UPDATE.md for the fields.
 
   2) ADD AN INTERACTIVE TEST / CALCULATOR:
      Add an object to `SITE_DATA.customTests` with `inputs` and `run(values)`.
@@ -16,9 +15,60 @@
      `readTime`, `summary`, and a `sections` array with the full article text.
 =============================================================================*/
 window.SITE_DATA = {
+   projects: [
+      {
+         id: "dynamo-parameter-audit",
+         title: "Revit Structural Parameter Audit",
+         category: "BIM automation",
+         summary: "Find missing parameters in structural model elements with a small, adaptable Python starter.",
+         description: "A starter function for checking an existing collection of Revit elements for missing Mark and Comments values. It is intended to be adapted to a Dynamo or pyRevit workflow and reviewed against the model's parameter conventions.",
+         technologies: ["Python", "Revit API", "Dynamo / pyRevit"],
+         workflow: [
+            { label: "Model elements", detail: "Provide a collection" },
+            { label: "Parameters", detail: "Read requested values" },
+            { label: "Python audit", detail: "Identify missing values" },
+            { label: "Review list", detail: "Inspect flagged elements" }
+         ],
+         thumbnail: "",
+         animatedPreviewUrl: "",
+         videoUrl: "",
+         githubUrl: "",
+         downloadUrl: "scripts/revit_parameter_audit.py",
+         status: "Starter script",
+         requirements: ["A Revit Python environment and a collection of elements to audit."],
+         documentation: "Pass elements to audit_missing_parameters; provide parameter names if the defaults are not appropriate. The script does not collect elements automatically.",
+         date: "",
+         featured: true
+      },
+      {
+         id: "python-schedule-export",
+         title: "Structural Concrete Volume Summary",
+         category: "Data & schedules",
+         summary: "Group concrete volumes by grade from a structural schedule exported as CSV.",
+         description: "A Python example that reads a CSV schedule and sums volume by concrete grade. The standalone example uses sample rows; real schedules should be checked for missing or invalid values before use.",
+         technologies: ["Python", "CSV", "BIM"],
+         workflow: [
+            { label: "CSV schedule", detail: "Provide exported data" },
+            { label: "Read columns", detail: "Grade and volume" },
+            { label: "Group by grade", detail: "Sum with Python" },
+            { label: "Review totals", detail: "Check source data" }
+         ],
+         thumbnail: "",
+         animatedPreviewUrl: "",
+         videoUrl: "",
+         githubUrl: "",
+         downloadUrl: "scripts/concrete_volume_summary.py",
+         status: "Starter script",
+         requirements: ["Python 3", "A CSV with Concrete_Grade and Volume_m3 columns."],
+         documentation: "Call summarise_concrete_volume with the path to a CSV schedule. Running the file directly prints a small built-in example.",
+         date: ""
+      }
+   ],
+
    tools: [
       {
          id: "beam-quick-check",
+         public: false,
          title: "Simply Supported Beam Quick Check",
          category: "Structural Calculators",
          status: "Interactive Demo",
@@ -35,6 +85,7 @@ delta_max = (5 * w * L^4) / (384 * E * I) + (P * L^3) / (48 * E * I)`
       },
       {
          id: "rc-bar-spacing",
+         public: false,
          title: "RC Reinforcement Area & Spacing Helper",
          category: "Structural Calculators",
          status: "Interactive Demo",
@@ -48,42 +99,8 @@ As_per_bar = Math.PI * (d / 2) ** 2
 As_per_m   = As_per_bar * (1000 / s)`
       },
       {
-         id: "dynamo-parameter-audit",
-         title: "Revit Structural Parameter Audit",
-         category: "Dynamo & BIM",
-         status: "Python Script",
-         stack: ["Revit", "Dynamo", "Python"],
-         summary: "Python script template for auditing missing structural parameters (Mark, Comments) across Revit structural framing and foundation categories.",
-         scriptFile: "scripts/revit_parameter_audit.py",
-         snippetTitle: "scripts/revit_parameter_audit.py",
-         snippet:
-`def audit_missing_parameters(elements, parameter_names=("Mark", "Comments")):
-    flagged = []
-    for el in elements:
-        missing = [n for n in parameter_names if not (el.LookupParameter(n) and el.LookupParameter(n).AsString())]
-        if missing:
-            flagged.append((el.Id.IntegerValue, missing))
-    return flagged`
-      },
-      {
-         id: "python-schedule-export",
-         title: "Structural Concrete Volume Summary",
-         category: "Python & Automation",
-         status: "Python Script",
-         stack: ["Python", "BIM", "Low-Carbon Design"],
-         summary: "Reads a CSV schedule exported from Revit or Tekla and aggregates concrete volume (m³) by concrete grade for rapid QA and embodied-carbon checks.",
-         scriptFile: "scripts/concrete_volume_summary.py",
-         snippetTitle: "scripts/concrete_volume_summary.py",
-         snippet:
-`def summarise_concrete_volume(csv_path):
-    totals = defaultdict(float)
-    with Path(csv_path).open(newline="", encoding="utf-8") as handle:
-        for row in csv.DictReader(handle):
-            totals[row.get("Concrete_Grade", "Unspecified")] += float(row.get("Volume_m3", 0.0))
-    return dict(sorted(totals.items()))`
-      },
-      {
          id: "pad-footing-test",
+         public: false,
          title: "Concentric Pad Footing Bearing Check",
          category: "Structural Calculators",
          status: "Interactive Test",

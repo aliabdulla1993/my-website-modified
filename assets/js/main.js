@@ -2,7 +2,7 @@
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /*=============== CUSTOM POINTER CURSOR ===============*/
-if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
+if (!document.body.classList.contains('editorial-home') && !prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
    const cursor = document.createElement('span');
    cursor.className = 'cursor hide-cursor';
    cursor.setAttribute('aria-hidden', 'true');

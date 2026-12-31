@@ -1,3 +1,45 @@
+# Adding an automation project
+
+Edit the `projects` array in `assets/js/catalog-data.js`. Put a script in `scripts/`, add one entry, and save. It appears automatically in the homepage gallery and the Tools directory. The category creates a gallery filter.
+
+```js
+{
+   id: "my-script",
+   title: "My automation script",
+   category: "BIM automation",
+   summary: "A short description of the workflow.",
+   description: "What the script does and any important limitations.",
+   technologies: ["Python", "CSV"],
+   workflow: [
+      { label: "Input", detail: "Describe the source data" },
+      { label: "Process", detail: "Describe the automation" },
+      { label: "Review", detail: "Describe what needs checking" }
+   ],
+   thumbnail: "",                // Optional image path or HTTPS URL
+   videoUrl: "",                 // Optional YouTube/HTTPS URL or .mp4/.webm/.ogv
+   animatedPreviewUrl: "",       // Optional short .mp4/.webm/.ogv loop
+   githubUrl: "",                // Optional HTTPS project link
+   downloadUrl: "scripts/my_script.py",
+   status: "Starter script",
+   requirements: ["Python 3", "Describe required inputs or software."],
+   documentation: "Explain how to run or adapt the script.",
+   documentationUrl: "",         // Optional HTTPS link or local documentation path
+   date: "2026-01-01",           // Optional publication date, YYYY-MM-DD
+   featured: false               // Optional; one featured project is recommended
+}
+```
+
+Use a unique lowercase, hyphenated `id`. Replace the example date with the actual publication date or leave it empty. Links can use local paths or HTTPS; media and downloads are optional.
+
+- Set `thumbnail` to a real project image; images load lazily. Set `videoUrl` to a YouTube or other HTTPS page, or to an MP4, WebM or OGV file. Video files have native controls; external video pages are linked from project details.
+- For an optional short animated preview, set `animatedPreviewUrl` to an MP4, WebM or OGV file. It loops silently with controls, and does not autoplay when reduced motion is requested. A `thumbnail` can serve as its poster.
+- Add `workflow` steps as objects with a `label` and optional `detail`. Describe the real script accurately, including the need to review results. Without steps, a generic conceptual workflow is shown.
+- Set `downloadUrl` to the script and `documentationUrl` to optional documentation. Local Python scripts can be viewed or downloaded from project details.
+
+The showcase prioritises a video file, then an animated preview, then a thumbnail. If none is provided or the media fails to load, it displays a labelled conceptual workflow, not a screenshot or a live result. No HTML changes are needed.
+
+The first entry marked `featured: true` appears in the large featured area; if none is marked, the first project is used. Do not list unverified engineering design checks as projects. Review scripts and clearly state limitations before publishing them.
+
 # Updating blog posts
 
 Edit the `blogs` array in `assets/js/catalog-data.js`. Add one object per article with a unique, lowercase `id`, then fill in its title, category, ISO date, read time, summary, and full content as sections:
@@ -49,7 +91,7 @@ Add the object inside the `courses` array, separating it from neighboring object
 
 The `videoUrl` field is optional and is currently an empty string for each course. Replace it with the video's HTTPS page URL when ready. YouTube watch, short, and embed links and Vimeo links are embedded in the course card; other valid HTTPS video pages are shown as an external link. Use the video's HTTPS page URL rather than pasting iframe HTML. No HTML page changes are needed when you add a course or video.
 
-# Adding Python-backed tools
+# Python-backed engineering examples
 
 The starter beam example uses a small FastAPI service on `http://127.0.0.1:8000`. To run it locally, open a terminal at the repository root and install the backend dependencies:
 
@@ -65,9 +107,9 @@ In a second terminal at the repository root, serve the website over HTTP:
 python -m http.server 5500
 ```
 
-Open `http://127.0.0.1:5500/tools.html`. The page calls the Python API when you submit the form; if the API is stopped, the form displays a connection message. The API also provides `/health` and the interactive `/docs` page.
+The existing browser calculator interfaces are hidden pending independent verification. Their code and the API remain available for development. The API provides `/health` and the interactive `/docs` page; do not make engineering checks public until their calculations, assumptions, validation and test coverage have been independently reviewed.
 
-To add another Python tool:
+For future independently validated Python-backed tools:
 
 1. Add a focused calculation module under `backend/calculations/`. Keep its function independent of FastAPI, document input/output units and assumptions, and validate physical input ranges.
 2. Add request and response models plus a `POST` endpoint in `backend/main.py`. Import the calculation function and return validation/calculation errors as clear HTTP responses.

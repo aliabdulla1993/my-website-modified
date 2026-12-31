@@ -49,68 +49,68 @@
 
       context.clearRect(0, 0, width, height);
       const backdrop = context.createRadialGradient(width * .5, height * .45, 0, width * .5, height * .45, width * .75);
-      backdrop.addColorStop(0, '#23243a');
-      backdrop.addColorStop(1, '#10121b');
+      backdrop.addColorStop(0, '#1c303a');
+      backdrop.addColorStop(1, '#0b0f14');
       context.fillStyle = backdrop;
       context.fillRect(0, 0, width, height);
 
       for (let x = -6; x <= 6; x += 1) {
-         line([x, -.95, -4], [x, -.95, 4], 'rgba(170, 161, 220, .10)');
+         line([x, -.95, -4], [x, -.95, 4], 'rgba(166, 178, 193, .10)');
       }
       for (let z = -4; z <= 4; z += 1) {
-         line([-6, -.95, z], [6, -.95, z], 'rgba(170, 161, 220, .10)');
+         line([-6, -.95, z], [6, -.95, z], 'rgba(166, 178, 193, .10)');
       }
 
       const edge = 3.8;
       const halfWidth = .92;
       if (!showFrame) {
-         add([[-edge, 0, -halfWidth], [edge, 0, -halfWidth], [edge, 0, halfWidth], [-edge, 0, halfWidth]], '#33364c', 1, true);
-         add([[-edge, 0, halfWidth], [edge, 0, halfWidth], [edge, -.22, halfWidth], [-edge, -.22, halfWidth]], '#242538', 1, true);
+         add([[-edge, 0, -halfWidth], [edge, 0, -halfWidth], [edge, 0, halfWidth], [-edge, 0, halfWidth]], '#33434c', 1, true);
+         add([[-edge, 0, halfWidth], [edge, 0, halfWidth], [edge, -.22, halfWidth], [-edge, -.22, halfWidth]], '#202d35', 1, true);
 
          for (const z of [-halfWidth, halfWidth]) {
-            line([-edge, 0, z], [edge, 0, z], '#dad5ef', 2.5);
-            line([-edge, -.65, z], [edge, -.65, z], '#8585a7', 1.8);
+            line([-edge, 0, z], [edge, 0, z], '#d7e4ea', 2.5);
+            line([-edge, -.65, z], [edge, -.65, z], '#899aa5', 1.8);
             for (let index = 0; index <= 8; index += 1) {
                const x = -edge + index * edge / 4;
-               line([x, 0, z], [x, -.65, z], '#aaa8c6', 1.2);
+               line([x, 0, z], [x, -.65, z], '#a6b8c2', 1.2);
                if (index < 8) {
                   const nextX = -edge + (index + 1) * edge / 4;
-                  line([x, index % 2 ? -.65 : 0, z], [nextX, index % 2 ? 0 : -.65, z], '#aba7c8', 1.2);
+                  line([x, index % 2 ? -.65 : 0, z], [nextX, index % 2 ? 0 : -.65, z], '#9cb2bd', 1.2);
                }
             }
             for (const towerX of [-2, 2]) {
-               line([towerX, 0, z], [towerX, 2.55, z], '#e0daf5', 3);
+               line([towerX, 0, z], [towerX, 2.55, z], '#e1edf0', 3);
                for (const offset of [-1.6, -.8, .8, 1.6]) {
-                  line([towerX, 2.45, z], [towerX + offset, 0, z], 'rgba(181, 169, 229, .8)', 1);
+                  line([towerX, 2.45, z], [towerX + offset, 0, z], 'rgba(120, 209, 222, .8)', 1);
                }
             }
          }
 
          for (let index = 0; index <= 8; index += 1) {
             const x = -edge + index * edge / 4;
-            line([x, 0, -halfWidth], [x, 0, halfWidth], 'rgba(188, 180, 214, .42)', 1);
+            line([x, 0, -halfWidth], [x, 0, halfWidth], 'rgba(166, 190, 200, .42)', 1);
          }
          for (const towerX of [-2, 2]) {
-            line([towerX, 2.55, -halfWidth], [towerX, 2.55, halfWidth], '#d4cbea', 2);
+            line([towerX, 2.55, -halfWidth], [towerX, 2.55, halfWidth], '#c6dce1', 2);
          }
-         line([-edge, .025, 0], [edge, .025, 0], 'rgba(190, 179, 230, .45)', 1);
+         line([-edge, .025, 0], [edge, .025, 0], 'rgba(120, 209, 222, .45)', 1);
       } else {
          for (const x of [-2.4, 0, 2.4]) {
             for (const z of [-1.25, 1.25]) {
-               line([x, -.7, z], [x, 3.1, z], '#d9d4ee', 2.5);
+               line([x, -.7, z], [x, 3.1, z], '#d7e4ea', 2.5);
             }
          }
          for (let floor = 0; floor <= 4; floor += 1) {
             const y = -.7 + floor * .95;
             for (const z of [-1.25, 1.25]) {
-               line([-2.4, y, z], [2.4, y, z], '#bfb6dc', 2);
+               line([-2.4, y, z], [2.4, y, z], '#b2c8d0', 2);
                if (floor < 4) {
-                  line([-2.4, y, z], [0, y + .95, z], 'rgba(161, 143, 222, .75)', 1.2);
-                  line([0, y + .95, z], [2.4, y, z], 'rgba(161, 143, 222, .75)', 1.2);
+                  line([-2.4, y, z], [0, y + .95, z], 'rgba(90, 197, 213, .75)', 1.2);
+                  line([0, y + .95, z], [2.4, y, z], 'rgba(90, 197, 213, .75)', 1.2);
                }
             }
             for (const x of [-2.4, 0, 2.4]) {
-               line([x, y, -1.25], [x, y, 1.25], '#a9a4c7', 1.5);
+               line([x, y, -1.25], [x, y, 1.25], '#9eb6c0', 1.5);
             }
          }
       }
@@ -142,16 +142,16 @@
             : [-edge + 2 * edge * (direction > 0 ? progress : 1 - progress), .08, direction * .45]);
          context.beginPath();
          context.arc(point.x, point.y, Math.max(3, width * .009), 0, Math.PI * 2);
-         context.fillStyle = direction > 0 ? '#c1a8ff' : '#9dd7df';
+         context.fillStyle = direction > 0 ? '#22d3ee' : '#b8e4e9';
          context.fill();
       }
       context.restore();
 
-      context.fillStyle = 'rgba(207, 201, 230, .72)';
+      context.fillStyle = 'rgba(211, 226, 232, .72)';
       context.font = `${Math.max(9, width * .021)}px sans-serif`;
       context.letterSpacing = '1px';
       context.fillText('STRUCTURE  /  DATA  /  DESIGN', width * .07, height * .10);
-      context.fillStyle = 'rgba(193, 184, 225, .55)';
+      context.fillStyle = 'rgba(166, 190, 200, .7)';
       context.font = `${Math.max(9, width * .019)}px sans-serif`;
       context.fillText(showFrame ? 'DIGITAL STRUCTURAL FRAME' : 'CONCEPTUAL BRIDGE MODEL', width * .07, height * .93);
    };
