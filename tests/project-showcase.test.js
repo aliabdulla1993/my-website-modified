@@ -17,7 +17,7 @@ function render(project, reducedMotion = false) {
    );
    const media = { matches: reducedMotion, addEventListener() {} };
    const context = {
-      window: { SITE_DATA: { projects: [project] }, addEventListener() {} },
+      window: { SITE_DATA: { projects: project ? (Array.isArray(project) ? project : [project]) : [] }, addEventListener() {} },
       document: {
          baseURI: 'https://example.test/index.html',
          getElementById: id => elements[id],
@@ -41,6 +41,19 @@ const project = {
    technologies: ['Python'],
    downloadUrl: 'scripts/example.py'
 };
+
+test('empty, single and multiple project states adjust the gallery controls', () => {
+   const empty = render(null);
+   assert.match(empty['featured-project'].innerHTML, /No projects published yet/);
+   assert.equal(empty['project-list'].innerHTML, '');
+   assert.equal(empty['project-filters'].hidden, true);
+   const single = render(project);
+   assert.equal(single['project-filters'].hidden, true);
+   assert.match(single['project-list'].innerHTML, /project-row--single/);
+   const multiple = render([project, { ...project, id: 'other', category: 'Data' }]);
+   assert.equal(multiple['project-filters'].hidden, false);
+   assert.match(multiple['project-filters'].innerHTML, /Data/);
+});
 
 test('projects without media show an escaped conceptual workflow and retain source access', () => {
    const result = render({ ...project, workflow: [{ label: '<Input>', detail: 'Review & check' }] });

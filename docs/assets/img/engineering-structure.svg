@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 640">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .trace { animation: trace 12s linear infinite; }
+      .section-line { animation: section 8s ease-in-out infinite alternate; }
+    }
+    @keyframes trace { to { stroke-dashoffset: -900; } }
+    @keyframes section { to { transform: translateX(90px); opacity: .8; } }
+  </style>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#c9dfe1" stroke-opacity=".065"/>
+    </pattern>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f0f7f5"/>
+      <stop offset="1" stop-color="#8ba8ad"/>
+    </linearGradient>
+  </defs>
+  <path d="M54 68H706V570H54Z" fill="#121d23"/>
+  <path d="M54 68H706V570H54Z" fill="url(#grid)"/>
+  <g fill="none" stroke="#82a3aa" stroke-opacity=".24" stroke-width="1">
+    <path d="M82 460 352 573 680 390M82 410 352 523 680 340M82 360 352 473 680 290"/>
+    <path d="M160 492 488 310M240 526 568 344M320 559 648 377"/>
+    <path d="M106 164V432M94 164H118M94 432H118M642 136H688M642 124V148M688 124V148"/>
+  </g>
+  <g fill="none" stroke="url(#frame)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M140 384 399 492 633 361 374 253Z" stroke-width="4"/>
+    <path d="M140 384V285L374 156 633 263V361M374 156V253M399 492V393L633 263" stroke-width="3"/>
+    <path d="M140 285 399 393M198 253 457 361M257 221 515 328M315 188 574 296M374 156 633 263" stroke-width="2"/>
+    <path d="M140 285 198 308 198 253M198 308 257 221M198 308 257 333 257 221M257 333 315 188M257 333 315 357 315 188M315 357 374 156M315 357 399 393 374 156" stroke-width="1.5" opacity=".8"/>
+    <path d="M140 384 198 408 198 308M198 408 257 333M198 408 257 433 257 333M257 433 315 357M257 433 315 457 315 357M315 457 399 393" stroke-width="1.5" opacity=".75"/>
+    <path d="M399 393 457 361 457 460M457 361 515 426 515 328M515 328 574 394 574 296M574 296 633 361" stroke-width="1.5" opacity=".75"/>
+  </g>
+  <path class="trace" d="M140 384 399 492 633 361 633 263 374 156 140 285Z" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-dasharray="55 845"/>
+  <g class="section-line" fill="none" stroke="#22d3ee" stroke-opacity=".5" stroke-width="1">
+    <path d="M220 233 220 419 479 527 479 340Z" stroke-dasharray="5 6"/>
+  </g>
+  <g fill="#b5e7ea">
+    <circle cx="140" cy="384" r="4"/><circle cx="399" cy="492" r="4"/>
+    <circle cx="633" cy="361" r="4"/><circle cx="374" cy="156" r="4"/>
+    <circle cx="140" cy="285" r="4"/><circle cx="399" cy="393" r="4"/>
+    <circle cx="633" cy="263" r="4"/>
+  </g>
+  <g fill="#a5bec3" font-family="Arial, sans-serif" font-size="10" letter-spacing="2">
+    <text x="82" y="106">STRUCTURAL STUDY / 01</text>
+    <text x="82" y="540">FORM  /  LOGIC  /  DESIGN</text>
+    <text x="557" y="540">CONCEPTUAL</text>
+  </g>
+</svg>

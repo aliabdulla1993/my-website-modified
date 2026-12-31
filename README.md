@@ -1,71 +1,60 @@
 # Code & Concrete
 
-Where Engineering Meets Code.
+Where Engineering Meets Code. A platform for structural engineering, automation and applied AI, created by Ali Al-Abdullah.
 
-A reference hub for structural engineering, practical tools, technical writing, and applied AI, created by Ali Al-Abdullah.
+The public website is static HTML, CSS and JavaScript. A local Python content manager maintains private drafts and generates the publishable site in `docs`. Projects and articles start empty.
 
-The site is built with HTML, CSS, and vanilla JavaScript. Automation projects, blog posts, and course outlines come from a shared content catalog. A separate FastAPI service contains an example Python-backed beam calculation.
+> **Engineering disclaimer:** Scripts and examples are not a substitute for independent engineering checks or design sign-off. Existing calculator interfaces remain hidden pending independent verification.
 
-> **Engineering disclaimer:** Calculators and scripts are for preliminary and educational use only. They are not a substitute for independent engineering checks or design sign-off.
+## Start the content manager
 
-## Run the website locally
-
-From the repository root, start a static server with Python:
+In PowerShell, from the repository root:
 
 ```powershell
-python -m http.server 5500
+python content_manager.py
 ```
 
-Open [http://127.0.0.1:5500](http://127.0.0.1:5500). The public website does not require the Python API. The existing calculator interfaces are hidden pending independent verification.
+Open [http://127.0.0.1:8765](http://127.0.0.1:8765) if it does not open automatically. Press Ctrl+C in the terminal to stop it. Python 3.9 or later is required; the manager uses only the standard library. See [HOW-TO-UPDATE.md](HOW-TO-UPDATE.md) for authoring, previewing and publishing.
 
-## Run the Python API
-
-In another terminal, from the repository root:
+To rebuild the static site without starting the manager:
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
-.\.venv\Scripts\python.exe -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
+python content_manager.py --build
 ```
 
-Visit [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) for the API documentation, or [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health) for its health check. The local CORS allowlist permits the website on port 5500.
+To inspect the generated public site, not the legacy source catalog:
 
-## Content and project layout
+```powershell
+python -m http.server 5500 --bind 127.0.0.1 --directory docs
+```
 
-- [index.html](index.html), [about.html](about.html), [blogs.html](blogs.html), [tools.html](tools.html), and [courses.html](courses.html): website pages.
-- [assets/js/catalog-data.js](assets/js/catalog-data.js): the shared automation project catalog, blog posts, course outlines, and tool entries.
-- [assets/js/projects.js](assets/js/projects.js): homepage project showcase and category filters.
-- [assets/css/styles.css](assets/css/styles.css): the stylesheet used by the pages.
-- [assets/js/hero-bridge.js](assets/js/hero-bridge.js): retained conceptual 3D model code, not currently loaded by the homepage.
-- [backend/](backend/): FastAPI service, calculation module, and tests.
-- [scripts/](scripts/): downloadable engineering script examples.
-- [HOW-TO-UPDATE.md](HOW-TO-UPDATE.md): instructions for adding articles, courses, videos, and Python tools.
+Open [http://127.0.0.1:5500](http://127.0.0.1:5500).
 
-The older Visualisations and Scripts & AI URLs redirect to Tools. See [HOW-TO-UPDATE.md](HOW-TO-UPDATE.md) for a project entry example and supported media.
+## Publishing and privacy
 
-The deployed CSS is the current styling source of truth. The older SCSS files do not reproduce the current stylesheet and should not be compiled over it.
+The manager writes local publication output to `docs`; it does not commit, push or deploy. Configure GitHub Pages to serve the chosen branch's `/docs` folder, and publish the generated changes through your normal Git workflow. Until that configuration and deployment are complete, the live site may still serve the old content.
+
+Drafts, original uploads and publication snapshots are stored outside the repository in a per-repository folder under `%USERPROFILE%\.code-and-concrete`. Back up that folder privately: rebuilding on a different computer without it will produce an empty site. It is local storage, not encrypted storage; protect it with appropriate operating-system permissions. Never commit the private folder.
+
+**This is a public GitHub repository.** The `docs` boundary keeps legacy scripts and drafts out of the generated website, but existing tracked repository files and Git history remain publicly accessible on GitHub. Removing them from the website does not make them private.
+
+## Project layout
+
+- `content_manager.py` and `manager\`: local authoring and static publishing.
+- `docs\`: generated public website and its publication manifest; deploy this folder only.
+- Root HTML and `assets\`: source templates and frontend code. The old `assets\js\catalog-data.js` is retained for legacy development but is **not** copied to the public build.
+- `backend\` and `scripts\`: existing backend, tests and engineering scripts, retained unchanged.
+- [HOW-TO-UPDATE.md](HOW-TO-UPDATE.md): authoring, media, backups and deployment instructions.
+
+The deployed `assets\css\styles.css` is the styling source of truth; do not compile the older SCSS over it. The separate FastAPI backend is not required for the static site.
 
 ## Checks
 
-Run the Python calculation tests from the repository root:
-
 ```powershell
+python -m unittest discover -s tests -p test_content_manager.py -v
 python -m unittest discover -s backend\tests -v
-```
-
-If Node.js is installed, check the JavaScript syntax and run the showcase tests:
-
-```powershell
-node --check assets\js\catalog-data.js
+node --check manager\manager.js
 node --check assets\js\hub.js
 node --check assets\js\projects.js
 node --test tests\project-showcase.test.js
-node --check assets\js\main.js
-node --check assets\js\hero-bridge.js
 ```
-
-## Deployment
-
-The frontend can be served by a static host. If a Python-backed calculator is made public after independent verification, it additionally requires a separately deployed HTTPS API: configure `window.ENGINEERING_API_BASE` before `hub.js` loads and add the website's exact origin to the CORS allowlist in [backend/main.py](backend/main.py). The default API address and CORS settings are for local development only. See [HOW-TO-UPDATE.md](HOW-TO-UPDATE.md) for details.
-
-Before publishing, review the article and course content, contact information, and engineering disclaimers. The homepage models are conceptual illustrations, not engineering design models.

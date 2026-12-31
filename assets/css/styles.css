@@ -3312,6 +3312,47 @@ section[hidden] {
   display: none !important;
 }
 
+.hub-toolbar[hidden],
+.project-filters[hidden],
+.project-count[hidden],
+.project-row--single > .project-visual,
+.project-row--single > .project-row__copy {
+  display: none !important;
+}
+
+.project-row--single {
+  display: block;
+}
+
+.project-row--single .project-details {
+  margin-top: 0;
+}
+
+.blog-reader__image,
+.blog-reader__body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-block: 1.5rem;
+}
+
+.blog-reader__body pre {
+  max-width: 100%;
+  overflow: auto;
+  padding: 1rem;
+  background: #101820;
+}
+
+.blog-reader__body :is(ul, ol) {
+  padding-left: 1.5rem;
+  margin-block: 1rem;
+}
+
+.blog-reader__body ul { list-style: disc; }
+.blog-reader__body ol { list-style: decimal; }
+.blog-related { display: grid; gap: .75rem; margin-top: 2rem; }
+.blog-related a { color: var(--color-accent); }
+
 .editorial-home #home {
   padding-block: clamp(5rem, 9vw, 8.5rem) clamp(5rem, 8vw, 7rem);
   border-bottom: 1px solid var(--color-border);

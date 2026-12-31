@@ -1,149 +1,83 @@
-# Adding an automation project
+# Publishing projects and articles
 
-Edit the `projects` array in `assets/js/catalog-data.js`. Put a script in `scripts/`, add one entry, and save. It appears automatically in the homepage gallery and the Tools directory. The category creates a gallery filter.
+## Start
 
-```js
-{
-   id: "my-script",
-   title: "My automation script",
-   category: "BIM automation",
-   summary: "A short description of the workflow.",
-   description: "What the script does and any important limitations.",
-   problem: "Describe the engineering problem.",
-   approach: "Explain what the automation actually does.",
-   limitations: ["State assumptions, validation needs and known gaps."],
-   technologies: ["Python", "CSV"],
-   workflow: [
-      { label: "Input", detail: "Describe the source data" },
-      { label: "Process", detail: "Describe the automation" },
-      { label: "Review", detail: "Describe what needs checking" }
-   ],
-   thumbnail: "",                // Optional image path or HTTPS URL
-   screenshots: [
-      // { src: "assets/img/my-project.png", alt: "Describe the image", caption: "Optional caption" }
-   ],
-   videoUrl: "",                 // Optional YouTube/HTTPS URL or .mp4/.webm/.ogv
-   animatedPreviewUrl: "",       // Optional short .mp4/.webm/.ogv loop
-   githubUrl: "",                // Optional HTTPS project link
-   downloadUrl: "scripts/my_script.py",
-   status: "Starter script",
-   requirements: ["Python 3", "Describe required inputs or software."],
-   documentation: "Explain how to run or adapt the script.",
-   documentationUrl: "",         // Optional HTTPS link or local documentation path
-   date: "2026-01-01",           // Optional publication date, YYYY-MM-DD
-   featured: false               // Optional; one featured project is recommended
-}
-```
-
-Use a unique lowercase, hyphenated `id`. Replace the example date with the actual publication date or leave it empty. Links can use local paths or HTTPS; media and downloads are optional.
-
-- Set `thumbnail` to a real project image; images load lazily. Set `videoUrl` to a YouTube or other HTTPS page, or to an MP4, WebM or OGV file. Video files have native controls; external video pages are linked from project details.
-- Add optional `screenshots` as objects containing `src`, descriptive `alt` text and an optional `caption`. The gallery appears in project details. Use actual project media, and provide captions or a transcript for videos with spoken information.
-- For an optional short animated preview, set `animatedPreviewUrl` to an MP4, WebM or OGV file. It loops silently with controls, and does not autoplay when reduced motion is requested. A `thumbnail` can serve as its poster.
-- Add `workflow` steps as objects with a `label` and optional `detail`. Describe the real script accurately, including the need to review results. Without steps, a generic conceptual workflow is shown.
-- Set `downloadUrl` to the script and `documentationUrl` to optional documentation. Local Python scripts can be viewed or downloaded from project details.
-
-The showcase prioritises a video file, then an animated preview, then a thumbnail. If none is provided or the media fails to load, it displays the project's conceptual demonstration or a generic labelled workflow, not a screenshot or a live result. The problem, approach, requirements, limitations, workflow and links are shown in project details. No HTML changes are needed.
-
-To use one of the reusable interactive conceptual visuals, add a `visual` object. All values below are illustrative and must never be presented as a real model or verified project output:
-
-```js
-// BIM inspection: up to four sample elements
-visual: {
-   type: "bim-audit",
-   elements: [
-      { name: "Beam A", parameters: [{ name: "Mark", value: "" }, { name: "Comments", value: "Sample" }] },
-      { name: "Column B", parameters: [{ name: "Mark", value: "B" }, { name: "Comments", value: "Sample" }] }
-   ]
-}
-
-// Quantity workflow: provide both sample rows and a matching sample summary
-visual: {
-   type: "quantity-summary",
-   rows: [{ grade: "C32/40", volume: 12 }, { grade: "C32/40", volume: 8 }],
-   summary: [{ grade: "C32/40", volume: 20 }]
-}
-```
-
-These are separate alternatives; include only one `visual` object per project. An empty BIM parameter value is shown as missing. Quantity summary values are supplied sample data, not calculated by the website; check that the sample totals match the rows. Omit `visual` for the generic workflow fallback.
-
-The first entry marked `featured: true` appears in the large featured area; if none is marked, the first project is used. Do not list unverified engineering design checks as projects. Review scripts and clearly state limitations before publishing them.
-
-# Updating blog posts
-
-Edit the `blogs` array in `assets/js/catalog-data.js`. Add one object per article with a unique, lowercase `id`, then fill in its title, category, ISO date, read time, summary, and full content as sections:
-
-```js
-{
-   id: "your-article-slug",
-   title: "Your article title",
-   category: "Structural Engineering",
-   date: "2026-12-14",
-   readTime: "5 min read",
-   summary: "A short preview shown on the homepage and article card.",
-   tags: ["Optional", "Search terms"],
-   sections: [
-      {
-         heading: "First section",
-         body: "Write the full text for this part of the article."
-      },
-      {
-         heading: "Next section",
-         body: "Add as many sections as your article needs."
-      }
-   ]
-}
-```
-
-The homepage automatically features the three newest posts by date. Use `YYYY-MM-DD` dates so posts sort correctly; the optional `tags` array appears with the article and is included in search.
-
-# Adding a course or video
-
-Edit the `courses` array in `assets/js/catalog-data.js`. Add a course object with a unique `id`, title, track, level, summary, and an ordered `modules` list:
-
-```js
-{
-   id: "your-course-slug",
-   title: "Your course title",
-   track: "Structural Engineering",
-   level: "Beginner",
-   summary: "A concise description of what the course covers.",
-   modules: [
-      "01 · First syllabus module",
-      "02 · Second syllabus module"
-   ],
-   videoUrl: "https://www.youtube.com/watch?v=YOUR_VIDEO_ID"
-}
-```
-
-Add the object inside the `courses` array, separating it from neighboring objects with a comma. The `track` value creates the catalog filter, and the syllabus is shown when a visitor selects **View syllabus**. Use `modules` for the ordered syllabus items.
-
-The `videoUrl` field is optional and is currently an empty string for each course. Replace it with the video's HTTPS page URL when ready. YouTube watch, short, and embed links and Vimeo links are embedded in the course card; other valid HTTPS video pages are shown as an external link. Use the video's HTTPS page URL rather than pasting iframe HTML. No HTML page changes are needed when you add a course or video.
-
-# Python-backed engineering examples
-
-The starter beam example uses a small FastAPI service on `http://127.0.0.1:8000`. To run it locally, open a terminal at the repository root and install the backend dependencies:
+From the repository root in PowerShell:
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
-.\.venv\Scripts\python.exe -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
+python content_manager.py
 ```
 
-In a second terminal at the repository root, serve the website over HTTP:
+The manager opens at `http://127.0.0.1:8765`. It listens only on this computer. Stop it with Ctrl+C. If the port is occupied, use `python content_manager.py --port 8766`. Do not expose or proxy the manager to a network.
 
-```powershell
-python -m http.server 5500
+## Add a project
+
+1. Select **New project** and enter a title, category and short summary. These are required to publish.
+2. Describe the engineering problem, automation approach, workflow and technologies. Put workflow steps, requirements and limitations on separate lines; separate technologies with commas. Clearly identify prototypes and unverified results.
+3. Optionally add a project image, screenshots, an MP4 demonstration, a video thumbnail, a Python script, documents and HTTPS links. Project images and screenshots are PNG, JPEG or WebP. Documents can be PDF, TXT or Markdown. Each upload is limited to 50 MB; a single request is limited to 75 MB including encoding.
+4. Choose **Save draft** or **Save & preview**. Preview is local and is not public. Save & preview saves the current form as a draft first.
+5. Select **Publish** when ready. The static website is regenerated under `docs`; deploying those files is a separate step.
+
+The homepage and Tools directory use the same published project data. The site uses your video or image if available; otherwise it displays a clearly labelled conceptual workflow, not an actual project result. Downloaded Python files are never executed by the manager. Provide captions or a transcript for videos where needed.
+
+For the optional interactive conceptual visuals, select a visual type and enter **illustrative data only** in the JSON field. For example:
+
+```json
+{"elements":[{"name":"Sample beam","parameters":[{"name":"Mark","value":""}]}]}
 ```
 
-The existing browser calculator interfaces are hidden pending independent verification. Their code and the API remain available for development. The API provides `/health` and the interactive `/docs` page; do not make engineering checks public until their calculations, assumptions, validation and test coverage have been independently reviewed.
+That example is for BIM inspection. For a quantity summary use, for example:
 
-For future independently validated Python-backed tools:
+```json
+{"rows":[{"grade":"Sample","volume":12}],"summary":[{"grade":"Sample","volume":12}]}
+```
 
-1. Add a focused calculation module under `backend/calculations/`. Keep its function independent of FastAPI, document input/output units and assumptions, and validate physical input ranges.
-2. Add request and response models plus a `POST` endpoint in `backend/main.py`. Import the calculation function and return validation/calculation errors as clear HTTP responses.
-3. Add a matching `interactive-lab` form and results area to `tools.html`, with unique input/output IDs and labels that include units.
-4. Add a submit handler in `assets/js/hub.js` that sends JSON to the endpoint, displays results and units, and handles offline, timeout, validation, and malformed-response cases.
-5. Add focused tests in `backend/tests/` and run them from the repository root with `python -m unittest discover -s backend\tests`.
+These are simulated illustrations, not engineering results or live calculations. If you provide quantity samples, check the supplied summary matches the supplied rows.
 
-The development CORS allowlist is in `backend/main.py`; the frontend API base defaults to `http://127.0.0.1:8000` in `assets/js/hub.js`. When deploying, set `window.ENGINEERING_API_BASE` before loading `hub.js` and add the deployed website origin to the API's CORS allowlist. Keep the API on HTTPS when the website is served over HTTPS.
+## Add an article
+
+1. Select **New article**, enter a title, category, summary and article body.
+2. The body accepts Markdown headings, paragraphs, `**bold**`, `*emphasis*`, lists, HTTPS links, images and fenced code. Raw HTML is displayed as text.
+3. Optionally upload a featured image and article images. Save the draft first. The uploaded image list then shows its Markdown reference, for example `![Description](media:diagram.png)`. Use the actual displayed filename; replace `Description` with useful alternative text.
+4. Preview and publish as above. Publication dates are optional; add a real date when known.
+
+## Edit, unpublish and delete
+
+Choose an item from **Drafts** or **Published**. Saving changes as a draft does not change the published version. **Publish** replaces the published snapshot. **Unpublish** removes the item and its managed public files from the next generated site while keeping a draft. **Delete** removes the item and its managed public files after confirmation. Files not managed by the publisher are not intentionally removed.
+
+Uploads can be removed using the checkboxes beside existing files. Replacing a project thumbnail, video, script or article featured image removes the previous version from the new snapshot. The public website can still be cached by a browser, host or search engine after deployment; unpublishing is not a guarantee of deletion from third-party caches.
+
+## Deployment
+
+The generated `docs` directory contains the static website, its generated catalog, published uploads and a manifest used for safe cleanup. Do not manually edit the manifest. The build refuses to overwrite an unmanaged nonempty output directory or conflicting unmanaged files.
+
+1. Inspect the site locally:
+
+   ```powershell
+   python -m http.server 5500 --bind 127.0.0.1 --directory docs
+   ```
+
+2. Open `http://127.0.0.1:5500` and check projects, article links, downloads and mobile layouts.
+3. In GitHub Pages settings, choose the intended branch and its `/docs` folder.
+4. Review the changes, then publish the generated site through Git. For example, from the repository root:
+
+   ```powershell
+   git status --short
+   git add -- docs
+   git commit -m "Update website content"
+   git push
+   ```
+
+   The manager never runs these commands. Wait for the Pages deployment and verify the live site. Commit the manager and source changes separately if they have not yet been added to the repository.
+
+The old root-level catalog and scripts are retained for development but are not copied into `docs`. This repository is public: existing tracked files and their Git history remain accessible on GitHub even if excluded from the deployed site. A previously published file may also remain in Git history after unpublishing. Do not upload secrets or material you cannot publish.
+
+## Backup and recovery
+
+Private drafts, original files and published snapshots are under `%USERPROFILE%\.code-and-concrete` in a folder derived from the repository path. Back up that folder securely outside the public repository. If the repository is moved or cloned elsewhere, its derived folder changes; restore the corresponding private data before rebuilding. Without that data, a rebuild generates an empty catalog. The local store is not encrypted.
+
+The manager validates upload types, size and external URLs, and renders a restricted Markdown subset. It is a single-user local tool, not an authentication system. Other software running as your user may be able to access local files or the running manager. Keep your operating system and browser secure.
+
+## Engineering calculations
+
+The existing backend and scripts are unchanged. Calculator interfaces remain hidden pending independent validation; do not publish unverified engineering design checks. See [README.md](README.md) for test commands.

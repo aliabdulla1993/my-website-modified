@@ -9,6 +9,10 @@
    const projects = Array.isArray(window.SITE_DATA?.projects) ? window.SITE_DATA.projects : [];
    const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
    let activeCategory = 'All';
+   const showcaseSection = document.getElementById('hub');
+   if (showcaseSection) showcaseSection.hidden = projects.length === 0;
+   filterBar.hidden = projects.length < 2;
+   count.hidden = projects.length < 2;
 
    const escapeHtml = value => String(value ?? '')
       .replace(/&/g, '&amp;')
@@ -45,8 +49,11 @@
 
    const workflow = (project, fallback = false) => {
       const steps = workflowSteps(project);
+      const category = String(project.category || '').toLowerCase();
+      const defaultInput = /bim|revit|model/.test(category) ? 'Model input'
+         : /data|quantity|schedule/.test(category) ? 'Source data' : 'Engineering input';
       const items = steps.length ? steps : [
-         { label: 'Engineering input', detail: 'Start with project data' },
+         { label: defaultInput, detail: 'Start with project data' },
          { label: 'Automation', detail: 'Apply the workflow' },
          { label: 'Review output', detail: 'Check before use' }
       ];
@@ -238,6 +245,7 @@
       const download = safeUrl(project.downloadUrl, project.id);
       const documentation = safeUrl(project.documentationUrl, project.id);
       const source = download && new URL(download).origin === location.origin && /\.py$/i.test(new URL(download).pathname);
+      const downloads = Array.isArray(project.downloads) ? project.downloads.map(value => safeUrl(value, project.id)).filter(Boolean) : [];
       return `
          <div class="project-actions">
             ${source ? `<a href="${escapeHtml(download)}" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>` : ''}
@@ -245,6 +253,7 @@
             ${github ? `<a href="${escapeHtml(github)}" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>` : ''}
             ${video ? `<a href="${escapeHtml(video)}" target="_blank" rel="noopener noreferrer">Watch video <span aria-hidden="true">↗</span></a>` : ''}
             ${documentation ? `<a href="${escapeHtml(documentation)}" target="_blank" rel="noopener noreferrer">Documentation <span aria-hidden="true">↗</span></a>` : ''}
+            ${downloads.map(url => `<a href="${escapeHtml(url)}" download>Download ${escapeHtml(decodeURIComponent(new URL(url).pathname.split('/').pop()).replace(/^[a-f0-9]{32}-/, ''))} <span aria-hidden="true">↓</span></a>`).join('')}
          </div>`;
    };
 
@@ -266,7 +275,7 @@
          <article class="featured-project">
             ${media(project)}
             <div class="featured-project__copy">
-               <p class="project-overline">${escapeHtml(project.category)} <span>/</span> ${escapeHtml(project.status)}</p>
+               <p class="project-overline">${escapeHtml(project.category)}${project.status ? ` <span>/</span> ${escapeHtml(project.status)}` : ''}</p>
                <h3>${escapeHtml(project.title)}</h3>
                <p>${escapeHtml(project.summary)}</p>
                ${tags(project)}
@@ -291,10 +300,10 @@
       const filtered = projects.filter(project => activeCategory === 'All' || project.category === activeCategory);
       count.textContent = `${filtered.length} ${filtered.length === 1 ? 'project' : 'projects'}`;
       projectList.innerHTML = filtered.length ? filtered.map(project => `
-         <article class="project-row" id="project-${escapeHtml(project.id)}">
+         <article class="project-row${projects.length === 1 ? ' project-row--single' : ''}" id="project-${escapeHtml(project.id)}">
             ${media(project)}
             <div class="project-row__copy">
-               <p class="project-overline">${escapeHtml(project.category)} <span>/</span> ${escapeHtml(project.status)}</p>
+               <p class="project-overline">${escapeHtml(project.category)}${project.status ? ` <span>/</span> ${escapeHtml(project.status)}` : ''}</p>
                <h3>${escapeHtml(project.title)}</h3>
                <p>${escapeHtml(project.summary)}</p>
                ${tags(project)}
@@ -318,11 +327,13 @@
                      <section><h4>Known limitations</h4><ul>${project.limitations.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section>
                   ` : ''}
                   ${project.documentation ? `<section><h4>Getting started</h4><p>${escapeHtml(project.documentation)}</p></section>` : ''}
+                  ${project.installation ? `<section><h4>Installation</h4><p>${escapeHtml(project.installation)}</p></section>` : ''}
+                  ${project.usage ? `<section><h4>Usage</h4><p>${escapeHtml(project.usage)}</p></section>` : ''}
                   ${project.date ? `<p class="project-date">Published <time datetime="${escapeHtml(project.date)}">${escapeHtml(formatDate(project.date))}</time></p>` : ''}
                   ${projectActions(project)}
                </div>
             </details>
-         </article>`).join('') : '<p class="project-empty">No projects in this category yet.</p>';
+         </article>`).join('') : projects.length ? '<p class="project-empty">No projects in this category yet.</p>' : '';
       hydrateMedia(projectList);
    };
 

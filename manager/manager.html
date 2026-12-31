@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Content manager | Code &amp; Concrete</title>
+  <link rel="stylesheet" href="/manager.css">
+  <script src="/manager.js" defer></script>
+</head>
+<body>
+  <header>
+    <div><p class="eyebrow">CODE &amp; CONCRETE / LOCAL ONLY</p><h1>Content manager</h1></div>
+    <p>Draft privately. Preview locally. Publish to the static site.</p>
+  </header>
+  <main>
+    <aside aria-label="Content library">
+      <div class="new-actions">
+        <button type="button" id="new-project">New project</button>
+        <button type="button" id="new-article">New article</button>
+        <button type="button" id="preview-site">Preview website</button>
+      </div>
+      <div class="library-filters" role="group" aria-label="Manage content type">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="projects" aria-pressed="false">Manage projects</button>
+        <button type="button" data-filter="articles" aria-pressed="false">Manage articles</button>
+      </div>
+      <h2>Drafts</h2><div id="drafts"></div>
+      <h2>Published</h2><div id="published"></div>
+    </aside>
+    <section class="editor" aria-labelledby="editor-heading">
+      <div id="welcome"><h2 id="editor-heading">Your publishing workspace</h2><p>Select existing content or start a new project or article.</p></div>
+      <form id="editor" hidden>
+        <h2 id="form-title"></h2>
+        <p id="item-status"></p>
+        <div class="fields">
+          <label>Title (required) <input name="title" required maxlength="200"></label>
+          <label>Category (required to publish) <input name="category" maxlength="200"></label>
+          <label class="wide">Short summary (required to publish) <textarea name="summary" rows="3"></textarea></label>
+          <label>Date <input name="date" type="date"></label>
+          <label class="project-field">Status <input name="status" placeholder="Prototype"></label>
+          <label class="wide project-field">Detailed description <textarea name="description" rows="4"></textarea></label>
+          <label class="wide project-field">Engineering problem <textarea name="problem" rows="3"></textarea></label>
+          <label class="wide project-field">Automation approach <textarea name="approach" rows="3"></textarea></label>
+          <label class="wide project-field">Workflow steps <textarea name="workflow" rows="3" placeholder="One step per line"></textarea></label>
+          <label class="project-field">Technologies <input name="technologies" placeholder="Python, CSV"></label>
+          <label class="project-field">GitHub URL <input name="githubUrl" type="url" placeholder="https://"></label>
+          <label class="project-field">Video URL <input name="videoUrl" type="url" placeholder="https://"></label>
+          <label class="project-field">Documentation URL <input name="documentationUrl" type="url" placeholder="https://"></label>
+          <label class="project-field">Requirements <textarea name="requirements" rows="3" placeholder="One item per line"></textarea></label>
+          <label class="project-field">Known limitations <textarea name="limitations" rows="3" placeholder="One item per line"></textarea></label>
+          <label class="project-field">Installation <textarea name="installation" rows="3"></textarea></label>
+          <label class="project-field">Usage <textarea name="usage" rows="3"></textarea></label>
+          <label class="wide project-field">Documentation notes <textarea name="documentation" rows="3"></textarea></label>
+          <label class="project-field">Optional conceptual visual
+            <select name="visualType">
+              <option value="">Generic workflow</option>
+              <option value="bim-audit">BIM inspection (sample data)</option>
+              <option value="quantity-summary">Quantity summary (sample data)</option>
+            </select>
+          </label>
+          <label class="wide project-field">Conceptual visual data (optional JSON)
+            <textarea name="visualData" rows="5"></textarea>
+            <span>Use illustrative data only. See HOW-TO-UPDATE.md for examples. Uploaded media takes priority.</span>
+          </label>
+          <label class="wide article-field">Article (Markdown, required to publish)
+            <textarea name="body" rows="18" placeholder="# Heading&#10;&#10;Write your article here."></textarea>
+            <span>Supports headings, paragraphs, lists, emphasis, links, images and fenced code. HTML is shown as text.</span>
+          </label>
+        </div>
+        <fieldset>
+          <legend>Media and downloads</legend>
+          <p>Files are private until published. Maximum 50 MB each. Python files are never executed.</p>
+          <div class="fields">
+            <label class="project-field">Project image <input type="file" data-role="thumbnail" accept=".png,.jpg,.jpeg,.webp"></label>
+            <label class="project-field">Video thumbnail <input type="file" data-role="video_thumbnail" accept=".png,.jpg,.jpeg,.webp"></label>
+            <label class="project-field">Screenshots <input type="file" data-role="screenshot" accept=".png,.jpg,.jpeg,.webp" multiple></label>
+            <label class="project-field">Video <input type="file" data-role="video" accept=".mp4"></label>
+            <label class="project-field">Python script <input type="file" data-role="script" accept=".py"></label>
+            <label class="project-field">Documents <input type="file" data-role="attachment" accept=".pdf,.txt,.md" multiple></label>
+            <label class="article-field">Featured image <input type="file" data-role="featured_image" accept=".png,.jpg,.jpeg,.webp"></label>
+            <label class="article-field">Article images <input type="file" data-role="article_image" accept=".png,.jpg,.jpeg,.webp" multiple></label>
+          </div>
+          <div id="assets"></div>
+        </fieldset>
+        <div class="actions">
+          <button type="submit" data-action="draft">Save draft</button>
+          <button type="submit" data-action="preview">Save &amp; preview</button>
+          <button type="submit" data-action="publish" class="primary">Publish</button>
+          <button type="submit" data-action="unpublish" id="unpublish">Unpublish</button>
+          <button type="button" id="delete" class="danger">Delete</button>
+        </div>
+      </form>
+      <p id="message" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>

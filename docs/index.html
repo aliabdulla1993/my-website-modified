@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <meta name="description" content="Code &amp; Concrete brings structural engineering, Python automation, computational design and applied AI together.">
+
+   <!--=============== FAVICON ===============-->
+   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+   <!--=============== REMIXICONS ===============-->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+
+   <!--=============== CSS ===============-->
+   <link rel="stylesheet" href="assets/css/styles.css?v=showcase-3">
+
+   <title>Code &amp; Concrete | Where Engineering Meets Code</title>
+</head>
+<body class="editorial-home">
+   <a class="skip-link" href="#main-content">Skip to content</a>
+   <!--==================== HEADER ====================-->
+   <header class="header" id="header">
+      <nav class="nav container" aria-label="Primary navigation">
+         <a href="index.html" class="nav__logo">Code <span>&amp;</span> Concrete</a>
+
+         <button
+            type="button"
+            class="nav__toggle"
+            id="nav-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="nav-menu"
+         >
+            <svg class="nav__icon-open" viewBox="0 0 24 24" aria-hidden="true">
+               <line x1="4" y1="7" x2="20" y2="7"></line>
+               <line x1="4" y1="12" x2="20" y2="12"></line>
+               <line x1="8" y1="17" x2="20" y2="17"></line>
+            </svg>
+            <svg class="nav__icon-close" viewBox="0 0 24 24" aria-hidden="true">
+               <line x1="6" y1="6" x2="18" y2="18"></line>
+               <line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
+         </button>
+
+         <div class="nav__menu" id="nav-menu">
+            <ul class="nav__list">
+               <li><a href="index.html" class="nav__link active-link" aria-current="page">Home</a></li>
+               <li><a href="index.html#projects" class="nav__link">Projects</a></li>
+               <li><a href="tools.html" class="nav__link">Automation Lab</a></li>
+               <li><a href="blogs.html" class="nav__link">Insights</a></li>
+               <li><a href="about.html" class="nav__link">About</a></li>
+               <li><a href="index.html#contact" class="nav__link">Contact</a></li>
+            </ul>
+         </div>
+      </nav>
+   </header>
+
+   <!--==================== MAIN ====================-->
+   <main class="main" id="main-content">
+      <section class="page-hero section" id="home" aria-labelledby="home-title">
+         <div class="page-hero__inner page-hero__inner--home container">
+            <div class="home-hero__copy">
+               <p class="profile-section__eyebrow home-hero__eyebrow">Code &amp; Concrete / Engineering × Code × AI</p>
+               <h1 class="section__title" id="home-title">Where Engineering Meets <span>Code.</span></h1>
+               <p class="page-hero__lead">
+                  Exploring structural engineering, computational design, automation, and applied artificial intelligence.
+               </p>
+               <div class="page-hero__actions home-hero__actions">
+                  <a href="#projects" class="button">
+                     Explore projects <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                  </a>
+                  <a href="#insights" class="button--ghost">
+                     Read engineering notes <i class="ri-article-line" aria-hidden="true"></i>
+                  </a>
+               </div>
+               <a href="about.html" class="home-hero__about">
+                  By Ali Al-Abdullah, CEng MICE <i class="ri-arrow-right-line" aria-hidden="true"></i>
+               </a>
+            </div>
+
+            <figure class="home-visual">
+               <img
+                  class="home-visual__image"
+                  src="assets/img/engineering-structure.svg"
+                  alt="Conceptual axonometric drawing of a structural frame"
+                  width="760"
+                  height="640"
+                  fetchpriority="high"
+               >
+               <figcaption class="home-visual__caption"><span>01 / Structural thinking</span><span>From form to logic</span></figcaption>
+            </figure>
+         </div>
+      </section>
+
+      <section class="showcase-section section" id="hub" aria-labelledby="featured-project-heading">
+         <div class="container">
+            <div class="editorial-section-heading">
+               <p class="editorial-kicker">01 / Selected work</p>
+               <h2 id="featured-project-heading">Engineering, made <em>more connected.</em></h2>
+               <p>Practical experiments where engineering workflows meet code.</p>
+            </div>
+            <div id="featured-project">
+               <noscript><p>Enable JavaScript to view the featured project, or visit the <a href="tools.html">Tools directory</a>.</p></noscript>
+            </div>
+         </div>
+      </section>
+
+      <section class="projects-section section" id="projects" aria-labelledby="projects-title">
+         <div class="container">
+            <div class="editorial-section-heading editorial-section-heading--split">
+               <div>
+                  <p class="editorial-kicker">02 / Automation projects</p>
+                  <h2 id="projects-title">Engineering <em>Automation.</em></h2>
+               </div>
+               <p>Exploring practical ways to connect engineering, programming and digital workflows.</p>
+            </div>
+            <div class="project-filters" id="project-filters" role="group" aria-label="Filter projects by category"></div>
+            <p class="project-count" id="project-count" role="status"></p>
+            <div class="project-list" id="project-list">
+               <noscript><p>Enable JavaScript to explore the project gallery, or visit the <a href="tools.html">Tools directory</a>.</p></noscript>
+            </div>
+            <a href="tools.html" class="text-link projects-directory-link">Explore the full directory <span aria-hidden="true">↗</span></a>
+         </div>
+      </section>
+
+      <section class="insights-section section" id="insights" aria-labelledby="featured-blogs-title">
+         <div class="container">
+            <div class="editorial-section-heading editorial-section-heading--split">
+               <div>
+                  <p class="editorial-kicker">03 / Engineering insights</p>
+                  <h2 id="featured-blogs-title">Engineering <em>Insights.</em></h2>
+               </div>
+               <p>Ideas and practical perspectives on structural engineering, automation and applied AI.</p>
+            </div>
+            <div class="insights-grid" id="featured-blogs-grid">
+               <noscript><p>Enable JavaScript to view featured articles, or visit <a href="blogs.html">Blogs &amp; Notes</a>.</p></noscript>
+            </div>
+         </div>
+      </section>
+
+      <section class="founder-section section" aria-labelledby="founder-title">
+         <div class="container founder-layout">
+            <div class="founder-portrait">
+               <img src="assets/img/me.webp" alt="Portrait of Ali Al-Abdullah" width="900" height="960" loading="lazy" decoding="async">
+            </div>
+            <div class="founder-copy">
+               <p class="editorial-kicker">04 / Behind the work</p>
+               <h2 id="founder-title">Engineering experience.<br><em>A digital mindset.</em></h2>
+               <p>I'm Ali Al-Abdullah, a Chartered Structural Engineer exploring the intersection of structural engineering, programming, automation and applied AI.</p>
+               <p class="founder-name">Ali Al-Abdullah <span>CEng MICE</span></p>
+               <a href="about.html" class="text-link">More about the founder <span aria-hidden="true">↗</span></a>
+            </div>
+         </div>
+      </section>
+
+      <!--==================== CONTACT ====================-->
+      <section class="contact section" id="contact">
+         <div class="contact__container container grid">
+            <div class="contact__data">
+               <h2 class="section__title">Contact Me</h2>
+
+               <p class="contact__description">Let's connect about engineering, digital tools or collaboration.</p>
+
+               <button type="button" class="contact__button button" id="contact-btn">
+                  Copy email <i class="ri-file-copy-line" aria-hidden="true"></i>
+                  <span class="contact__email" id="contact-email">ali.abdulla.1993@gmail.com</span>
+               </button>
+            </div>
+
+            <div class="contact__content grid">
+               <div class="contact__info grid">
+                  <div>
+                     <h3 class="contact__title">Email</h3>
+                     <address class="contact__address">ali.abdulla.1993@gmail.com</address>
+                  </div>
+
+                  <div>
+                     <h3 class="contact__title">Location</h3>
+                     <address class="contact__address">Telford, UK</address>
+                  </div>
+               </div>
+
+               <div class="contact__write">
+                  <h3 class="contact__title">Connect</h3>
+
+                  <div class="contact__links">
+                     <a href="mailto:ali.abdulla.1993@gmail.com" class="contact__link">
+                        Send an email
+                        <i class="ri-arrow-right-up-long-line" aria-hidden="true"></i>
+                     </a>
+
+                     <a href="https://www.linkedin.com/in/alialabdullah993/" target="_blank" rel="noopener" class="contact__link">
+                        LinkedIn message
+                        <i class="ri-arrow-right-up-long-line" aria-hidden="true"></i>
+                     </a>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+   </main>
+
+   <!--==================== FOOTER ====================-->
+   <footer class="footer grid">
+      <nav class="footer__nav container" aria-label="Footer navigation">
+         <a href="index.html">Home</a>
+         <a href="about.html">About</a>
+         <a href="tools.html">Tools</a>
+         <a href="courses.html">Courses</a>
+         <a href="blogs.html">Blogs</a>
+         <a href="https://www.linkedin.com/in/alialabdullah993/" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+
+      <div class="footer__copy">
+         All Rights Reserved By <span>Ali Al-Abdullah</span>
+      </div>
+
+      <div class="footer__year">
+         &#169; <span id="footer-year"></span>
+      </div>
+   </footer>
+
+   <script src="assets/js/catalog-data.js?v=1b0a62f11d5e025c"></script>
+   <script src="assets/js/hub.js?v=showcase-1"></script>
+   <script src="assets/js/projects.js?v=showcase-3"></script>
+   <script src="assets/js/main.js"></script>
+</body>
+</html>
