@@ -155,8 +155,8 @@ button:focus-visible {
 .blob-animate {
   width: 100px;
   height: 100px;
-  background: linear-gradient(180deg,
-              var(--first-color-alt) 20%,
+  background: linear-gradient(180deg, 
+              var(--first-color-alt) 20%, 
               var(--first-color-light) 100%);
   border-radius: 50%;
   position: absolute;
@@ -187,8 +187,8 @@ button:focus-visible {
 .blob {
   width: 250px;
   height: 250px;
-  background: linear-gradient(180deg,
-              var(--first-color) 0%,
+  background: linear-gradient(180deg, 
+              var(--first-color) 0%, 
               var(--first-color-alt) 100%);
   border-radius: 50%;
   filter: blur(50px);
@@ -392,8 +392,8 @@ button:focus-visible {
   height: 375px;
   bottom: 1rem;
   z-index: 1;
-  background: linear-gradient(180deg,
-            hsla(240, 100%, 2%, 0) 60%,
+  background: linear-gradient(180deg, 
+            hsla(240, 100%, 2%, 0) 60%, 
             hsl(240, 100%, 2%) 85%);
 }
 
@@ -455,7 +455,7 @@ button:focus-visible {
   border: 3px solid var(--first-color);
   color: var(--title-color);
   padding: 1rem 2rem;
-  box-shadow: 0 8px 32px hsla(var(--hue), 60%, 64%, .5),
+  box-shadow: 0 8px 32px hsla(var(--hue), 60%, 64%, .5), 
               inset 8px -8px 30px var(--first-color-alt-2);
   border-radius: 4rem;
   font-family: var(--second-font);
@@ -472,7 +472,7 @@ button:focus-visible {
 }
 
 .button:hover {
-  box-shadow: 0 8px 48px hsla(var(--hue), 60%, 64%, .7),
+  box-shadow: 0 8px 48px hsla(var(--hue), 60%, 64%, .7), 
               inset 8px -8px 32px var(--first-color-alt-2);
 }
 
@@ -802,8 +802,8 @@ button:focus-visible {
 .work__line {
   width: 4px;
   height: 100%;
-  background: linear-gradient(180deg,
-              hsla(var(--hue), 60%, 64%, 0),
+  background: linear-gradient(180deg, 
+              hsla(var(--hue), 60%, 64%, 0), 
               var(--first-color-alt-2));
   position: absolute;
   left: -.25rem;
@@ -1255,8 +1255,8 @@ button:focus-visible {
     left: 0;
     right: 0;
     margin-inline: auto;
-    background: linear-gradient(180deg,
-              hsla(240, 100%, 2%, 0) 60%,
+    background: linear-gradient(180deg, 
+              hsla(240, 100%, 2%, 0) 60%, 
               hsl(240, 100%, 2%) 95%);
   }
   .home__perfil {
@@ -1298,7 +1298,7 @@ button:focus-visible {
     column-gap: 5.5rem;
     padding-top: 2rem;
   }
-  .about__data,
+  .about__data, 
   .about__data .section__title {
     text-align: initial;
     z-index: 2;
@@ -4392,3 +4392,4 @@ section[hidden] {
     max-width: 320px;
   }
 }
+
