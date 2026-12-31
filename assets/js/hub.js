@@ -28,7 +28,39 @@
       let activeCategory = 'All';
       let searchQuery = '';
 
-      const categories = ['All', ...new Set(data.tools.map(item => item.category))];
+      const projectTools = (Array.isArray(data.projects) ? data.projects : []).map(project => {
+         let downloadUrl = '';
+         let scriptFile = '';
+         if (project.downloadUrl) {
+            try {
+               const url = new URL(project.downloadUrl, document.baseURI);
+               if (url.protocol === 'https:' || (url.protocol === 'http:' && url.origin === location.origin)) {
+                  downloadUrl = url.href;
+                  if (url.origin === location.origin && /\.py$/i.test(url.pathname)) scriptFile = url.href;
+               }
+            } catch {
+               console.warn(`Invalid download URL for project "${project.id}".`);
+            }
+         }
+         return {
+            id: project.id,
+            title: project.title,
+            category: project.category,
+            status: project.status,
+            summary: project.summary,
+            stack: project.technologies,
+            projectUrl: `index.html#project-${encodeURIComponent(project.id)}`,
+            downloadUrl,
+            scriptFile,
+            snippetTitle: project.downloadUrl
+         };
+      });
+      const toolItems = (Array.isArray(data.tools) ? data.tools : [])
+         .filter(item => item.public !== false)
+         .concat(projectTools);
+      const categories = toolItems.length ? ['All', ...new Set(toolItems.map(item => item.category))] : [];
+      const toolbar = toolsFilterBar.closest('.hub-toolbar');
+      if (toolbar) toolbar.hidden = !toolItems.length;
 
       toolsFilterBar.innerHTML = categories.map(cat => `
          <button
@@ -41,7 +73,7 @@
 
       const renderTools = () => {
          const q = searchQuery.trim().toLowerCase();
-         const filtered = data.tools.filter(item => {
+         const filtered = toolItems.filter(item => {
             const matchCat = activeCategory === 'All' || item.category === activeCategory;
             const haystack = `${item.title} ${item.category} ${item.summary} ${(item.stack || []).join(' ')}`.toLowerCase();
             const matchSearch = !q || haystack.includes(q);
@@ -49,14 +81,14 @@
          });
 
          if (toolsCount) {
-            toolsCount.textContent = `Showing ${filtered.length} of ${data.tools.length} tools & templates`;
+            toolsCount.textContent = `Showing ${filtered.length} of ${toolItems.length} tools & templates`;
          }
 
          if (!filtered.length) {
             toolsGrid.innerHTML = `
                <div class="hub-empty">
                   <i class="ri-search-line" aria-hidden="true"></i>
-                  <p>No tools match "${escapeHtml(searchQuery)}". Try clearing the search filter.</p>
+                  <p>${toolItems.length ? `No tools match "${escapeHtml(searchQuery)}". Try clearing the search filter.` : 'Engineering automation resources will appear here when published.'}</p>
                </div>`;
             return;
          }
@@ -73,6 +105,11 @@
                   ${(item.stack || []).map(tag => `<li class="hub-tag">${escapeHtml(tag)}</li>`).join('')}
                </ul>
                <div class="hub-card__actions">
+                  ${item.projectUrl ? `
+                     <a href="${escapeHtml(item.projectUrl)}" class="hub-action-btn hub-action-btn--primary">
+                        View project <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                     </a>
+                  ` : ''}
                   ${item.demoTarget ? `
                      <a href="#${escapeHtml(item.demoTarget)}" class="hub-action-btn hub-action-btn--primary">
                         Open interactive demo <i class="ri-arrow-down-line" aria-hidden="true"></i>
@@ -90,9 +127,9 @@
                         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
                      </button>
                   ` : ''}
-                  ${item.scriptFile ? `
-                     <a href="${escapeHtml(item.scriptFile)}" download class="hub-action-btn">
-                        Download .py <i class="ri-download-2-line" aria-hidden="true"></i>
+                  ${item.downloadUrl ? `
+                     <a href="${escapeHtml(item.downloadUrl)}" download class="hub-action-btn">
+                        Download <i class="ri-download-2-line" aria-hidden="true"></i>
                      </a>
                   ` : ''}
                </div>
@@ -146,7 +183,13 @@
                      if (codeEl) codeEl.textContent = codeText;
                      drawer.dataset.loaded = 'true';
                   })
-                  .catch(() => { /* Keep inline fallback snippet cleanly */ });
+                  .catch(() => {
+                     const codeEl = drawer.querySelector('code');
+                     if (codeEl) codeEl.textContent = 'Script preview unavailable. Download the file to inspect it.';
+                  });
+            } else if (scriptFile && !window.location.protocol.startsWith('http')) {
+               const codeEl = drawer.querySelector('code');
+               if (codeEl) codeEl.textContent = 'Serve the site over HTTP to preview this script.';
             }
          } else {
             drawer.setAttribute('hidden', '');
@@ -871,7 +914,7 @@
 
    if (coursesGrid && coursesFilterBar) {
       let activeTrack = 'All Tracks';
-      const tracks = ['All Tracks', ...new Set(data.courses.map(c => c.track))];
+      const tracks = data.courses.length ? ['All Tracks', ...new Set(data.courses.map(c => c.track))] : [];
 
       const renderCourseVideo = (course) => {
          if (!course.videoUrl) return '';
@@ -951,7 +994,7 @@
             course => activeTrack === 'All Tracks' || course.track === activeTrack
          );
 
-         coursesGrid.innerHTML = filtered.map(course => `
+         coursesGrid.innerHTML = filtered.length ? filtered.map(course => `
             <article class="hub-card course-card">
                <div class="hub-card__top">
                   <span class="hub-card__category">${escapeHtml(course.track)}</span>
@@ -975,7 +1018,7 @@
                   </ul>
                </div>
             </article>
-         `).join('');
+         `).join('') : '<p class="hub-empty">Learning resources will appear here when published.</p>';
       };
 
       coursesFilterBar.addEventListener('click', (event) => {
@@ -1031,23 +1074,21 @@
    if (featuredBlogsGrid) {
       const featuredPosts = blogPosts.slice(0, 3);
       featuredBlogsGrid.innerHTML = featuredPosts.length
-         ? featuredPosts.map(post => `
-            <article class="hub-card">
-               <div class="hub-card__top">
-                  <span class="hub-card__category">${escapeHtml(post.category)}</span>
-                  <span class="status-badge status-badge--starter">${escapeHtml(post.readTime)}</span>
+         ? featuredPosts.map((post, index) => `
+            <article class="insight-item${index === 0 ? ' insight-item--lead' : ''}">
+               <div class="insight-item__meta">
+                  <span>${escapeHtml(post.category)}</span>
+                  <span>${escapeHtml(post.readTime)}</span>
+                  ${post.date ? `<time datetime="${escapeHtml(post.date)}">${escapeHtml(formatBlogDate(post.date))}</time>` : ''}
                </div>
-               <h3 class="hub-card__title">${escapeHtml(post.title)}</h3>
-               <p class="hub-card__meta-line">${escapeHtml(formatBlogDate(post.date))}</p>
-               <p class="hub-card__summary">${escapeHtml(post.summary)}</p>
-               <div class="hub-card__actions">
-                  <a class="hub-action-btn hub-action-btn--primary" href="blogs.html#post-${encodeURIComponent(post.id)}">
-                     Read article <i class="ri-arrow-right-line" aria-hidden="true"></i>
-                  </a>
-               </div>
+               <h3><a href="blogs.html#post-${encodeURIComponent(post.id)}">${escapeHtml(post.title)}</a></h3>
+               ${index === 0 ? `<p>${escapeHtml(post.summary)}</p>` : ''}
+               <a class="text-link" href="blogs.html#post-${encodeURIComponent(post.id)}">
+                  Read article <span aria-hidden="true">↗</span>
+               </a>
             </article>
          `).join('')
-         : '<div class="hub-empty"><p>No articles published yet.</p></div>';
+         : '';
    }
 
    const blogsGrid = document.getElementById('blogs-grid');
@@ -1065,7 +1106,9 @@
          ? requestedPostId
          : null;
 
-      const blogCats = ['All', ...new Set(blogPosts.map(post => post.category))];
+      const blogCats = blogPosts.length ? ['All', ...new Set(blogPosts.map(post => post.category))] : [];
+      const toolbar = blogsFilterBar.closest('.hub-toolbar');
+      if (toolbar) toolbar.hidden = !blogPosts.length;
 
       blogsFilterBar.innerHTML = blogCats.map(cat => `
          <button
@@ -1085,12 +1128,22 @@
          }
          activePostId = post.id;
          blogReader.removeAttribute('hidden');
+         let image = '';
+         if (post.image) {
+            try {
+               const url = new URL(post.image, document.baseURI);
+               if (url.protocol === 'https:' || (url.protocol === 'http:' && url.origin === location.origin)) image = url.href;
+            } catch {
+               console.warn(`Invalid image URL for article "${post.id}".`);
+            }
+         }
+         const related = blogPosts.filter(item => item.id !== post.id).slice(0, 2);
          blogReader.innerHTML = `
             <div class="blog-reader__header">
                <div>
                   <span class="hub-card__category">${escapeHtml(post.category)}</span>
                   <h2 class="blog-reader__title">${escapeHtml(post.title)}</h2>
-                  <p class="blog-reader__meta">${escapeHtml(formatBlogDate(post.date))} · ${escapeHtml(post.readTime)}</p>
+                  <p class="blog-reader__meta">${post.date ? `${escapeHtml(formatBlogDate(post.date))} · ` : ''}${escapeHtml(post.readTime)}</p>
                </div>
                ${(post.tags || []).length ? `
                   <ul class="hub-card__tags">
@@ -1099,13 +1152,24 @@
                ` : ''}
             </div>
             <div class="blog-reader__body">
+               ${image ? `<img class="blog-reader__image" src="${escapeHtml(image)}" alt="${escapeHtml(post.title)}" loading="lazy">` : ''}
                <p><strong>${escapeHtml(post.summary)}</strong></p>
-               ${(post.sections || []).map(sec => `
+               ${post.bodyHtml || (post.sections || []).map(sec => `
                   <h4>${escapeHtml(sec.heading)}</h4>
                   <p>${escapeHtml(sec.body)}</p>
                `).join('')}
             </div>
+            ${related.length ? `<nav class="blog-related" aria-label="Related articles"><h3>More articles</h3>${related.map(item => `<a href="#post-${encodeURIComponent(item.id)}">${escapeHtml(item.title)}</a>`).join('')}</nav>` : ''}
          `;
+         blogReader.querySelectorAll('.blog-reader__body img').forEach(image => {
+            const showUnavailable = () => {
+               const message = document.createElement('p');
+               message.textContent = 'Article image unavailable.';
+               image.replaceWith(message);
+            };
+            image.addEventListener('error', showUnavailable, { once: true });
+            if (image.complete && image.naturalWidth === 0) showUnavailable();
+         });
       };
 
       const renderBlogs = () => {
@@ -1115,7 +1179,7 @@
             const articleText = (post.sections || [])
                .map(section => `${section.heading} ${section.body}`)
                .join(' ');
-            const haystack = `${post.title} ${post.category} ${post.summary} ${(post.tags || []).join(' ')} ${articleText}`.toLowerCase();
+            const haystack = `${post.title} ${post.category} ${post.summary} ${(post.tags || []).join(' ')} ${articleText} ${post.bodyText || ''}`.toLowerCase();
             const matchSearch = !q || haystack.includes(q);
             return matchCat && matchSearch;
          });
@@ -1124,7 +1188,7 @@
             blogsGrid.innerHTML = `
                <div class="hub-empty">
                   <i class="ri-search-line" aria-hidden="true"></i>
-                  <p>No posts match "${escapeHtml(blogQuery)}".</p>
+                  <p>${blogPosts.length ? `No posts match "${escapeHtml(blogQuery)}".` : 'Ideas and practical perspectives will appear here when published.'}</p>
                </div>`;
             return;
          }
@@ -1136,7 +1200,7 @@
                   <span class="status-badge status-badge--starter">${escapeHtml(post.readTime)}</span>
                </div>
                <h3 class="hub-card__title">${escapeHtml(post.title)}</h3>
-               <p class="hub-card__meta-line">${escapeHtml(formatBlogDate(post.date))}</p>
+               ${post.date ? `<p class="hub-card__meta-line">${escapeHtml(formatBlogDate(post.date))}</p>` : ''}
                <p class="hub-card__summary">${escapeHtml(post.summary)}</p>
                <ul class="hub-card__tags">
                   ${(post.tags || []).map(tag => `<li class="hub-tag">${escapeHtml(tag)}</li>`).join('')}
@@ -1160,6 +1224,10 @@
             pill.setAttribute('aria-pressed', String(active));
          });
          renderBlogs();
+      });
+
+      window.addEventListener('hashchange', () => {
+         if (location.hash.startsWith('#post-')) renderBlogReader(location.hash.slice(6));
       });
 
       if (blogsSearch) {

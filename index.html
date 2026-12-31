@@ -3,24 +3,25 @@
 <head>
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <meta name="description" content="Structure &amp; Signal is a practical reference hub for structural engineering, Python tools, technical writing, and applied AI.">
+   <meta name="description" content="Code &amp; Concrete brings structural engineering, Python automation, computational design and applied AI together.">
 
    <!--=============== FAVICON ===============-->
-   <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
    <!--=============== REMIXICONS ===============-->
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
 
    <!--=============== CSS ===============-->
-   <link rel="stylesheet" href="assets/css/styles.css">
+   <link rel="stylesheet" href="assets/css/styles.css?v=showcase-3">
 
-   <title>Structure &amp; Signal | Structural Engineering &amp; Applied AI</title>
+   <title>Code &amp; Concrete | Where Engineering Meets Code</title>
 </head>
-<body>
+<body class="editorial-home">
+   <a class="skip-link" href="#main-content">Skip to content</a>
    <!--==================== HEADER ====================-->
    <header class="header" id="header">
       <nav class="nav container" aria-label="Primary navigation">
-         <a href="index.html" class="nav__logo">Structure &amp; Signal</a>
+         <a href="index.html" class="nav__logo">Code <span>&amp;</span> Concrete</a>
 
          <button
             type="button"
@@ -44,10 +45,10 @@
          <div class="nav__menu" id="nav-menu">
             <ul class="nav__list">
                <li><a href="index.html" class="nav__link active-link" aria-current="page">Home</a></li>
+               <li><a href="index.html#projects" class="nav__link">Projects</a></li>
+               <li><a href="tools.html" class="nav__link">Automation Lab</a></li>
+               <li><a href="blogs.html" class="nav__link">Insights</a></li>
                <li><a href="about.html" class="nav__link">About</a></li>
-               <li><a href="tools.html" class="nav__link">Tools</a></li>
-               <li><a href="courses.html" class="nav__link">Courses</a></li>
-               <li><a href="blogs.html" class="nav__link">Blogs</a></li>
                <li><a href="index.html#contact" class="nav__link">Contact</a></li>
             </ul>
          </div>
@@ -55,98 +56,99 @@
    </header>
 
    <!--==================== MAIN ====================-->
-   <main class="main">
+   <main class="main" id="main-content">
       <section class="page-hero section" id="home" aria-labelledby="home-title">
          <div class="page-hero__inner page-hero__inner--home container">
             <div class="home-hero__copy">
-               <p class="profile-section__eyebrow home-hero__eyebrow">Structural engineering · BIM · Python · Applied AI</p>
-               <h1 class="section__title" id="home-title">Practical engineering for <span>infrastructure</span></h1>
+               <p class="profile-section__eyebrow home-hero__eyebrow">Code &amp; Concrete / Engineering × Code × AI</p>
+               <h1 class="section__title" id="home-title">Where Engineering Meets <span>Code.</span></h1>
                <p class="page-hero__lead">
-                  Tools, technical notes and courses for structural engineering and modern digital workflows.
+                  Exploring structural engineering, computational design, automation, and applied artificial intelligence.
                </p>
                <div class="page-hero__actions home-hero__actions">
-                  <a href="tools.html" class="button">
-                     Explore tools <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                  <a href="#projects" class="button">
+                     Explore projects <i class="ri-arrow-right-line" aria-hidden="true"></i>
                   </a>
-                  <a href="blogs.html" class="button--ghost">
+                  <a href="#insights" class="button--ghost">
                      Read engineering notes <i class="ri-article-line" aria-hidden="true"></i>
                   </a>
                </div>
                <a href="about.html" class="home-hero__about">
-                  About the founder <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                  By Ali Al-Abdullah, CEng MICE <i class="ri-arrow-right-line" aria-hidden="true"></i>
                </a>
             </div>
 
             <figure class="home-visual">
-               <canvas class="home-visual__canvas" aria-hidden="true" hidden></canvas>
                <img
                   class="home-visual__image"
-                  src="assets/img/structure-signal-hero.svg"
-                  alt="Conceptual structural bridge and building frame models"
+                  src="assets/img/engineering-structure.svg"
+                  alt="Conceptual axonometric drawing of a structural frame"
                   width="760"
-                  height="560"
+                  height="640"
                   fetchpriority="high"
                >
+               <figcaption class="home-visual__caption"><span>01 / Structural thinking</span><span>From form to logic</span></figcaption>
             </figure>
          </div>
       </section>
 
-      <!--==================== RESOURCE HUB PORTALS ====================-->
-      <section class="hub-portal section" id="hub">
+      <section class="showcase-section section" id="hub" aria-labelledby="featured-project-heading">
          <div class="container">
-            <h2 class="section__title">
-               Engineering &amp; AI <span>Resources</span>
-            </h2>
-
-            <div class="hub-portal__grid">
-               <article class="hub-portal__card">
-                  <div>
-                     <span class="hub-portal__icon"><i class="ri-article-line" aria-hidden="true"></i></span>
-                     <h3>Blogs &amp; Notes</h3>
-                     <p>Technical articles, engineering lessons, and practical notes on structural design, digital delivery, and applied AI.</p>
-                  </div>
-                  <a href="blogs.html" class="hub-portal__link">
-                     Browse Blogs &amp; Notes <i class="ri-arrow-right-line" aria-hidden="true"></i>
-                  </a>
-               </article>
-
-               <article class="hub-portal__card">
-                  <div>
-                     <span class="hub-portal__icon"><i class="ri-terminal-box-line" aria-hidden="true"></i></span>
-                     <h3>Python Tools</h3>
-                     <p>Practical calculators, Python and Dynamo automation, and quality-assurance utilities for engineering workflows.</p>
-                  </div>
-                  <a href="tools.html" class="hub-portal__link">
-                     Browse Python Tools <i class="ri-arrow-right-line" aria-hidden="true"></i>
-                  </a>
-               </article>
-
-               <article class="hub-portal__card">
-                  <div>
-                     <span class="hub-portal__icon"><i class="ri-book-open-line" aria-hidden="true"></i></span>
-                     <h3>Courses</h3>
-                     <p>Structured learning in Eurocode design, infrastructure constructability, Python, Dynamo, and applied AI.</p>
-                  </div>
-                  <a href="courses.html" class="hub-portal__link">
-                     Explore Courses <i class="ri-arrow-right-line" aria-hidden="true"></i>
-                  </a>
-               </article>
+            <div class="editorial-section-heading">
+               <p class="editorial-kicker">01 / Selected work</p>
+               <h2 id="featured-project-heading">Engineering, made <em>more connected.</em></h2>
+               <p>Practical experiments where engineering workflows meet code.</p>
+            </div>
+            <div id="featured-project">
+               <noscript><p>Enable JavaScript to view the featured project, or visit the <a href="tools.html">Tools directory</a>.</p></noscript>
             </div>
          </div>
       </section>
 
-      <section class="section" aria-labelledby="featured-blogs-title">
+      <section class="projects-section section" id="projects" aria-labelledby="projects-title">
          <div class="container">
-            <h2 class="section__title" id="featured-blogs-title">Latest <span>Articles</span></h2>
-            <div class="hub-grid" id="featured-blogs-grid" aria-live="polite">
-               <noscript>
-                  <p>Enable JavaScript to view featured articles.</p>
-               </noscript>
+            <div class="editorial-section-heading editorial-section-heading--split">
+               <div>
+                  <p class="editorial-kicker">02 / Automation projects</p>
+                  <h2 id="projects-title">Engineering <em>Automation.</em></h2>
+               </div>
+               <p>Exploring practical ways to connect engineering, programming and digital workflows.</p>
             </div>
-            <div class="page-hero__actions">
-               <a href="blogs.html" class="button--ghost">
-                  Browse all articles <i class="ri-arrow-right-line" aria-hidden="true"></i>
-               </a>
+            <div class="project-filters" id="project-filters" role="group" aria-label="Filter projects by category"></div>
+            <p class="project-count" id="project-count" role="status"></p>
+            <div class="project-list" id="project-list">
+               <noscript><p>Enable JavaScript to explore the project gallery, or visit the <a href="tools.html">Tools directory</a>.</p></noscript>
+            </div>
+            <a href="tools.html" class="text-link projects-directory-link">Explore the full directory <span aria-hidden="true">↗</span></a>
+         </div>
+      </section>
+
+      <section class="insights-section section" id="insights" aria-labelledby="featured-blogs-title">
+         <div class="container">
+            <div class="editorial-section-heading editorial-section-heading--split">
+               <div>
+                  <p class="editorial-kicker">03 / Engineering insights</p>
+                  <h2 id="featured-blogs-title">Engineering <em>Insights.</em></h2>
+               </div>
+               <p>Ideas and practical perspectives on structural engineering, automation and applied AI.</p>
+            </div>
+            <div class="insights-grid" id="featured-blogs-grid">
+               <noscript><p>Enable JavaScript to view featured articles, or visit <a href="blogs.html">Blogs &amp; Notes</a>.</p></noscript>
+            </div>
+         </div>
+      </section>
+
+      <section class="founder-section section" aria-labelledby="founder-title">
+         <div class="container founder-layout">
+            <div class="founder-portrait">
+               <img src="assets/img/me.webp" alt="Portrait of Ali Al-Abdullah" width="900" height="960" loading="lazy" decoding="async">
+            </div>
+            <div class="founder-copy">
+               <p class="editorial-kicker">04 / Behind the work</p>
+               <h2 id="founder-title">Engineering experience.<br><em>A digital mindset.</em></h2>
+               <p>I'm Ali Al-Abdullah, a Chartered Structural Engineer exploring the intersection of structural engineering, programming, automation and applied AI.</p>
+               <p class="founder-name">Ali Al-Abdullah <span>CEng MICE</span></p>
+               <a href="about.html" class="text-link">More about the founder <span aria-hidden="true">↗</span></a>
             </div>
          </div>
       </section>
@@ -218,13 +220,9 @@
       </div>
    </footer>
 
-   <!--=============== SCROLLREVEAL ===============-->
-   <script src="assets/js/scrollreveal.min.js"></script>
-
-   <!--=============== ROADMAP & MAIN JS ===============-->
-   <script src="assets/js/catalog-data.js"></script>
-   <script src="assets/js/hub.js"></script>
-   <script src="assets/js/hero-bridge.js"></script>
+   <script src="assets/js/catalog-data.js?v=showcase-3"></script>
+   <script src="assets/js/hub.js?v=showcase-1"></script>
+   <script src="assets/js/projects.js?v=showcase-3"></script>
    <script src="assets/js/main.js"></script>
 </body>
 </html>
