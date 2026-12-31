@@ -58,10 +58,10 @@
       </ol>`;
    };
 
-   const conceptualMedia = (project, unavailable = false) => `
+   const conceptualMedia = (project, notice = '') => `
       <div class="project-visual project-visual--concept">
          <div class="concept-header">
-            <span>${unavailable ? 'Media unavailable / ' : ''}Conceptual workflow</span>
+            <span>${notice ? `${escapeHtml(notice)} / ` : ''}Conceptual workflow</span>
             <span aria-hidden="true">C&amp;C / ${escapeHtml(project.category)}</span>
          </div>
          <svg class="concept-structure" viewBox="0 0 640 220" fill="none" aria-hidden="true">
@@ -75,6 +75,100 @@
          </svg>
          ${workflow(project, true)}
       </div>`;
+
+   const bimElements = visual => {
+      const elements = visual?.elements;
+      if (!Array.isArray(elements) || elements.some(item => !item || typeof item.name !== 'string'
+         || !Array.isArray(item.parameters) || item.parameters.some(param => !param || typeof param.name !== 'string'))) return [];
+      return elements.slice(0, 4);
+   };
+   const missingParameters = element => element.parameters.filter(param => !String(param.value ?? '').trim());
+   const parameterRows = element => element.parameters.map(param => {
+      const value = String(param.value ?? '').trim();
+      return `<div class="demo-parameter"><span>${escapeHtml(param.name)}</span><strong class="${value ? '' : 'is-missing'}">${value ? escapeHtml(value) : 'Missing'}</strong></div>`;
+   }).join('');
+
+   const bimDemo = (project, unavailable) => {
+      const elements = bimElements(project.visual);
+      if (!elements.length) return '';
+      const flagged = elements.filter(element => missingParameters(element).length).length;
+      return `<div class="project-visual demo demo--bim" data-demo="bim-audit" data-project-id="${escapeHtml(project.id)}">
+         <div class="demo__header"><span>Model inspection / Concept</span><span>${unavailable ? 'Media unavailable · ' : ''}Simulated data</span></div>
+         <div class="bim-demo__workspace">
+            <div class="bim-demo__model">
+               <div class="demo__label">STRUCTURAL MODEL <span> / SAMPLE</span></div>
+               <svg viewBox="0 0 440 250" aria-hidden="true">
+                  <g class="bim-demo__frame" fill="none">
+                     <path d="M40 166 202 225 397 150 232 92Z M40 166V99L232 30 397 88V150 M232 30V92 M202 225V159L397 88 M40 99 202 159 397 88"/>
+                     <path d="M83 183V116M125 198V131M164 213V145M250 207V142M299 189V124M348 170V106" opacity=".55"/>
+                  </g>
+                  ${elements.map((element, index) => `<g class="bim-demo__element${index === 0 ? ' is-selected' : ''}" data-element-index="${index}" transform="translate(${60 + index * 75} ${109 + index * 27})">
+                     <path d="M0 24 83 -7 112 4 29 35Z"/><circle cx="55" cy="14" r="5"/>
+                  </g>`).join('')}
+               </svg>
+               <p class="bim-demo__hint">Select an element to inspect its sample parameters</p>
+            </div>
+            <div class="bim-demo__inspector">
+               <div class="demo__label">PARAMETER INSPECTOR</div>
+               <div class="bim-demo__choices" role="group" aria-label="Sample structural elements">
+                  ${elements.map((element, index) => `<button type="button" data-bim-select="${index}" aria-pressed="${index === 0}">
+                     <span>${escapeHtml(element.name)}</span><span class="${missingParameters(element).length ? 'is-missing' : ''}">${missingParameters(element).length ? 'Missing' : 'Complete'}</span>
+                  </button>`).join('')}
+               </div>
+               <div class="bim-demo__parameters" aria-live="polite">
+                  <strong>${escapeHtml(elements[0].name)}</strong>${parameterRows(elements[0])}
+               </div>
+            </div>
+         </div>
+         <div class="demo__footer"><span>Sample review</span><strong>${flagged} of ${elements.length} elements with missing values</strong></div>
+      </div>`;
+   };
+
+   const quantityDemo = (project, unavailable) => {
+      const visual = project.visual;
+      const validRows = rows => Array.isArray(rows) && rows.every(row => row && typeof row.grade === 'string' && Number.isFinite(row.volume) && row.volume >= 0) ? rows : [];
+      const rows = validRows(visual.rows);
+      const summary = validRows(visual.summary);
+      if (!rows.length || !summary.length) return '';
+      const max = Math.max(...summary.map(row => row.volume), 1);
+      return `<div class="project-visual demo demo--quantity" data-demo="quantity-summary" data-project-id="${escapeHtml(project.id)}">
+         <div class="demo__header"><span>Quantity workflow / Concept</span><span>${unavailable ? 'Media unavailable · ' : ''}Simulated data</span></div>
+         <div class="quantity-demo__heading"><div><span class="demo__label">SCHEDULE TO SUMMARY</span><strong>From rows to review.</strong></div><span class="quantity-demo__file">CSV → PYTHON</span></div>
+         <div class="quantity-demo__controls" role="group" aria-label="Sample quantity views">
+            <button type="button" data-quantity-view="input" aria-pressed="true">01 / Input schedule</button>
+            <button type="button" data-quantity-view="output" aria-pressed="false">02 / Sample summary</button>
+         </div>
+         <div class="quantity-demo__panel" data-quantity-panel="input">
+            <div class="quantity-demo__table">
+               <div class="quantity-demo__row quantity-demo__row--head"><span>ROW</span><span>CONCRETE_GRADE</span><span>VOLUME_M3</span></div>
+               ${rows.map((row, index) => `<div class="quantity-demo__row"><span>${String(index + 1).padStart(2, '0')}</span><span>${escapeHtml(row.grade)}</span><strong>${escapeHtml(row.volume)}</strong></div>`).join('')}
+            </div>
+            <p class="quantity-demo__note">Illustrative CSV rows · not project quantities</p>
+         </div>
+         <div class="quantity-demo__panel" data-quantity-panel="output" hidden>
+            <div class="quantity-demo__chart">
+               ${summary.map(row => `<div class="quantity-demo__bar"><div><span>${escapeHtml(row.grade)}</span><strong>${escapeHtml(row.volume)} m³</strong></div><span class="quantity-demo__track"><span style="width:${Math.round(row.volume / max * 100)}%"></span></span></div>`).join('')}
+            </div>
+            <p class="quantity-demo__note">Illustrative summary · not a live calculation</p>
+         </div>
+         <div class="demo__footer"><span>Python groups rows by grade</span><strong>Review source data before use</strong></div>
+      </div>`;
+   };
+
+   const fallbackMedia = (project, unavailable = false) => {
+      const type = project.visual?.type;
+      if (type === 'bim-audit') {
+         const demo = bimDemo(project, unavailable);
+         if (demo) return demo;
+      } else if (type === 'quantity-summary') {
+         const demo = quantityDemo(project, unavailable);
+         if (demo) return demo;
+      } else if (!type) {
+         return conceptualMedia(project, unavailable ? 'Media unavailable' : '');
+      }
+      console.warn(`Invalid or unsupported conceptual visual for project "${project.id}".`);
+      return conceptualMedia(project, 'Demonstration unavailable');
+   };
 
    const media = project => {
       const thumbnail = safeUrl(project.thumbnail, project.id);
@@ -98,7 +192,7 @@
       if (thumbnail) {
          return `<div class="project-visual project-visual--media" data-project-id="${escapeHtml(project.id)}"><img src="${escapeHtml(thumbnail)}" alt="${escapeHtml(project.title)} project preview" loading="lazy" decoding="async"></div>`;
       }
-      return conceptualMedia(project);
+      return fallbackMedia(project);
    };
 
    const hydrateMedia = container => {
@@ -108,11 +202,34 @@
             const project = projects.find(item => item.id === visual.dataset.projectId);
             if (!project) return;
             console.warn(`Could not load media for project "${project.id}".`);
-            visual.outerHTML = conceptualMedia(project, true);
+            visual.outerHTML = fallbackMedia(project, true);
          };
          element.addEventListener('error', showFallback, { once: true });
          if (element instanceof HTMLImageElement && element.complete && element.naturalWidth === 0) showFallback();
       });
+      container.querySelectorAll('.project-gallery img').forEach(image => {
+         const showFallback = () => {
+            const message = document.createElement('p');
+            message.className = 'project-gallery__unavailable';
+            message.textContent = 'Screenshot unavailable.';
+            image.replaceWith(message);
+         };
+         image.addEventListener('error', showFallback, { once: true });
+         if (image.complete && image.naturalWidth === 0) showFallback();
+      });
+   };
+
+   const screenshots = project => {
+      const items = (Array.isArray(project.screenshots) ? project.screenshots : [])
+         .map(item => ({ ...item, url: safeUrl(item?.src, project.id) }))
+         .filter(item => item.url);
+      if (!items.length) return '';
+      return `<section class="project-gallery"><h4>Project media</h4><div class="project-gallery__grid">
+         ${items.map(item => `<figure>
+            <img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.alt || `${project.title} project screenshot`)}" loading="lazy" decoding="async">
+            ${item.caption ? `<figcaption>${escapeHtml(item.caption)}</figcaption>` : ''}
+         </figure>`).join('')}
+      </div></section>`;
    };
 
    const projectActions = project => {
@@ -181,20 +298,30 @@
                <h3>${escapeHtml(project.title)}</h3>
                <p>${escapeHtml(project.summary)}</p>
                ${tags(project)}
-               <details class="project-details">
-                  <summary>View project <span aria-hidden="true">+</span></summary>
-                  <div class="project-details__body">
-                     ${project.description ? `<p>${escapeHtml(project.description)}</p>` : ''}
-                     ${(Array.isArray(project.requirements) && project.requirements.length) ? `
-                        <div><h4>Requirements</h4><ul>${project.requirements.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></div>
-                     ` : ''}
-                     ${project.documentation ? `<div><h4>Getting started</h4><p>${escapeHtml(project.documentation)}</p></div>` : ''}
-                     ${workflowSteps(project).length ? `<div><h4>Illustrative workflow</h4>${workflow(project)}</div>` : ''}
-                     ${project.date ? `<p class="project-date">Published <time datetime="${escapeHtml(project.date)}">${escapeHtml(formatDate(project.date))}</time></p>` : ''}
-                     ${projectActions(project)}
-                  </div>
-               </details>
             </div>
+            <details class="project-details">
+               <summary aria-label="View ${escapeHtml(project.title)} project details">View project <span aria-hidden="true">+</span></summary>
+               <div class="project-details__body">
+                  <div class="project-details__overview">
+                     <p class="project-overline">Project overview</p>
+                     <h4>${escapeHtml(project.title)}</h4>
+                     ${project.description ? `<p class="project-details__intro">${escapeHtml(project.description)}</p>` : ''}
+                  </div>
+                  ${project.problem ? `<section><h4>Engineering problem</h4><p>${escapeHtml(project.problem)}</p></section>` : ''}
+                  ${project.approach ? `<section><h4>Automation approach</h4><p>${escapeHtml(project.approach)}</p></section>` : ''}
+                  ${workflowSteps(project).length ? `<section class="project-details__wide"><h4>Illustrative workflow</h4>${workflow(project)}</section>` : ''}
+                  ${screenshots(project)}
+                  ${(Array.isArray(project.requirements) && project.requirements.length) ? `
+                     <section><h4>Requirements</h4><ul>${project.requirements.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section>
+                  ` : ''}
+                  ${(Array.isArray(project.limitations) && project.limitations.length) ? `
+                     <section><h4>Known limitations</h4><ul>${project.limitations.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section>
+                  ` : ''}
+                  ${project.documentation ? `<section><h4>Getting started</h4><p>${escapeHtml(project.documentation)}</p></section>` : ''}
+                  ${project.date ? `<p class="project-date">Published <time datetime="${escapeHtml(project.date)}">${escapeHtml(formatDate(project.date))}</time></p>` : ''}
+                  ${projectActions(project)}
+               </div>
+            </details>
          </article>`).join('') : '<p class="project-empty">No projects in this category yet.</p>';
       hydrateMedia(projectList);
    };
@@ -210,7 +337,7 @@
       if (!project) return;
       const details = project.querySelector('details');
       if (details) details.open = true;
-      project.scrollIntoView({
+      (details || project).scrollIntoView({
          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
          block: 'start'
       });
@@ -237,6 +364,37 @@
       if (activeButton) activeButton.focus();
    });
 
+   const handleDemo = event => {
+      const button = event.target.closest('[data-bim-select], [data-quantity-view]');
+      if (!button) return;
+      const demo = button.closest('[data-demo]');
+      const project = projects.find(item => item.id === demo.dataset.projectId);
+      if (!project) return;
+
+      if (button.hasAttribute('data-bim-select')) {
+         const index = Number(button.dataset.bimSelect);
+         const element = bimElements(project.visual)[index];
+         if (!element) return;
+         demo.querySelectorAll('[data-bim-select]').forEach(item => {
+            item.setAttribute('aria-pressed', String(item === button));
+         });
+         demo.querySelectorAll('[data-element-index]').forEach(item => {
+            item.classList.toggle('is-selected', Number(item.dataset.elementIndex) === index);
+         });
+         demo.querySelector('.bim-demo__parameters').innerHTML = `<strong>${escapeHtml(element.name)}</strong>${parameterRows(element)}`;
+      } else {
+         const view = button.dataset.quantityView;
+         demo.querySelectorAll('[data-quantity-view]').forEach(item => {
+            item.setAttribute('aria-pressed', String(item === button));
+         });
+         demo.querySelectorAll('[data-quantity-panel]').forEach(panel => {
+            panel.hidden = panel.dataset.quantityPanel !== view;
+         });
+      }
+   };
+
+   featuredContainer.addEventListener('click', handleDemo);
+   projectList.addEventListener('click', handleDemo);
    featuredContainer.addEventListener('click', event => {
       const link = event.target.closest('[data-featured-project]');
       if (!link) return;

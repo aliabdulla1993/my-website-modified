@@ -70,3 +70,55 @@ test('animated previews do not autoplay when reduced motion is requested', () =>
    assert.doesNotMatch(render(input, true)['featured-project'].innerHTML, / autoplay/);
    assert.match(render(input, true)['featured-project'].innerHTML, /controls playsinline/);
 });
+
+test('conceptual BIM visuals display sample parameters and project limitations', () => {
+   const result = render({
+      ...project,
+      problem: 'Missing model information',
+      approach: 'Review parameters',
+      limitations: ['Requires a model collection'],
+      visual: {
+         type: 'bim-audit',
+         elements: [{ name: 'Beam <A>', parameters: [{ name: 'Mark', value: '' }] }]
+      }
+   });
+   assert.match(result['featured-project'].innerHTML, /Simulated data/);
+   assert.match(result['featured-project'].innerHTML, /Beam &lt;A&gt;/);
+   assert.match(result['featured-project'].innerHTML, /data-bim-select="0"/);
+   assert.match(result['featured-project'].innerHTML, /Missing/);
+   assert.match(result['project-list'].innerHTML, /Engineering problem/);
+   assert.match(result['project-list'].innerHTML, /Known limitations/);
+});
+
+test('quantity visuals and screenshot galleries use supplied, escaped content', () => {
+   const result = render({
+      ...project,
+      visual: {
+         type: 'quantity-summary',
+         rows: [{ grade: 'C32/40', volume: 12 }],
+         summary: [{ grade: 'C32/40', volume: 12 }]
+      },
+      screenshots: [
+         { src: 'assets/img/screen.png', alt: 'Schedule & output', caption: 'Example <view>' },
+         { src: 'javascript:alert(1)' }
+      ]
+   });
+   assert.match(result['featured-project'].innerHTML, /not a live calculation/);
+   assert.match(result['featured-project'].innerHTML, /data-quantity-panel="output" hidden/);
+   assert.match(result['project-list'].innerHTML, /Schedule &amp; output/);
+   assert.match(result['project-list'].innerHTML, /Example &lt;view&gt;/);
+   assert.doesNotMatch(result['project-list'].innerHTML, /javascript:/);
+});
+
+test('malformed demo data falls back instead of showing a partial result', () => {
+   const result = render({
+      ...project,
+      visual: {
+         type: 'quantity-summary',
+         rows: [{ grade: 'C32/40', volume: 12 }, { grade: 'C40/50', volume: 'invalid' }],
+         summary: [{ grade: 'C32/40', volume: 12 }]
+      }
+   });
+   assert.match(result['featured-project'].innerHTML, /Conceptual workflow/);
+   assert.doesNotMatch(result['featured-project'].innerHTML, /data-demo="quantity-summary"/);
+});

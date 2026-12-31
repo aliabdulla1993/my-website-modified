@@ -9,6 +9,9 @@ Edit the `projects` array in `assets/js/catalog-data.js`. Put a script in `scrip
    category: "BIM automation",
    summary: "A short description of the workflow.",
    description: "What the script does and any important limitations.",
+   problem: "Describe the engineering problem.",
+   approach: "Explain what the automation actually does.",
+   limitations: ["State assumptions, validation needs and known gaps."],
    technologies: ["Python", "CSV"],
    workflow: [
       { label: "Input", detail: "Describe the source data" },
@@ -16,6 +19,9 @@ Edit the `projects` array in `assets/js/catalog-data.js`. Put a script in `scrip
       { label: "Review", detail: "Describe what needs checking" }
    ],
    thumbnail: "",                // Optional image path or HTTPS URL
+   screenshots: [
+      // { src: "assets/img/my-project.png", alt: "Describe the image", caption: "Optional caption" }
+   ],
    videoUrl: "",                 // Optional YouTube/HTTPS URL or .mp4/.webm/.ogv
    animatedPreviewUrl: "",       // Optional short .mp4/.webm/.ogv loop
    githubUrl: "",                // Optional HTTPS project link
@@ -32,11 +38,34 @@ Edit the `projects` array in `assets/js/catalog-data.js`. Put a script in `scrip
 Use a unique lowercase, hyphenated `id`. Replace the example date with the actual publication date or leave it empty. Links can use local paths or HTTPS; media and downloads are optional.
 
 - Set `thumbnail` to a real project image; images load lazily. Set `videoUrl` to a YouTube or other HTTPS page, or to an MP4, WebM or OGV file. Video files have native controls; external video pages are linked from project details.
+- Add optional `screenshots` as objects containing `src`, descriptive `alt` text and an optional `caption`. The gallery appears in project details. Use actual project media, and provide captions or a transcript for videos with spoken information.
 - For an optional short animated preview, set `animatedPreviewUrl` to an MP4, WebM or OGV file. It loops silently with controls, and does not autoplay when reduced motion is requested. A `thumbnail` can serve as its poster.
 - Add `workflow` steps as objects with a `label` and optional `detail`. Describe the real script accurately, including the need to review results. Without steps, a generic conceptual workflow is shown.
 - Set `downloadUrl` to the script and `documentationUrl` to optional documentation. Local Python scripts can be viewed or downloaded from project details.
 
-The showcase prioritises a video file, then an animated preview, then a thumbnail. If none is provided or the media fails to load, it displays a labelled conceptual workflow, not a screenshot or a live result. No HTML changes are needed.
+The showcase prioritises a video file, then an animated preview, then a thumbnail. If none is provided or the media fails to load, it displays the project's conceptual demonstration or a generic labelled workflow, not a screenshot or a live result. The problem, approach, requirements, limitations, workflow and links are shown in project details. No HTML changes are needed.
+
+To use one of the reusable interactive conceptual visuals, add a `visual` object. All values below are illustrative and must never be presented as a real model or verified project output:
+
+```js
+// BIM inspection: up to four sample elements
+visual: {
+   type: "bim-audit",
+   elements: [
+      { name: "Beam A", parameters: [{ name: "Mark", value: "" }, { name: "Comments", value: "Sample" }] },
+      { name: "Column B", parameters: [{ name: "Mark", value: "B" }, { name: "Comments", value: "Sample" }] }
+   ]
+}
+
+// Quantity workflow: provide both sample rows and a matching sample summary
+visual: {
+   type: "quantity-summary",
+   rows: [{ grade: "C32/40", volume: 12 }, { grade: "C32/40", volume: 8 }],
+   summary: [{ grade: "C32/40", volume: 20 }]
+}
+```
+
+These are separate alternatives; include only one `visual` object per project. An empty BIM parameter value is shown as missing. Quantity summary values are supplied sample data, not calculated by the website; check that the sample totals match the rows. Omit `visual` for the generic workflow fallback.
 
 The first entry marked `featured: true` appears in the large featured area; if none is marked, the first project is used. Do not list unverified engineering design checks as projects. Review scripts and clearly state limitations before publishing them.
 

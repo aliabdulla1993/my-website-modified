@@ -22,6 +22,20 @@ window.SITE_DATA = {
          category: "BIM automation",
          summary: "Find missing parameters in structural model elements with a small, adaptable Python starter.",
          description: "A starter function for checking an existing collection of Revit elements for missing Mark and Comments values. It is intended to be adapted to a Dynamo or pyRevit workflow and reviewed against the model's parameter conventions.",
+         problem: "Missing or inconsistent model parameters can make schedules and coordination harder to review.",
+         approach: "Pass a collection of elements to a Python function that identifies empty values for the requested parameter names.",
+         limitations: [
+            "The starter does not collect elements automatically and needs a Revit Python environment.",
+            "Review parameter conventions and results against the actual model before use."
+         ],
+         visual: {
+            type: "bim-audit",
+            elements: [
+               { name: "Beam B-01", parameters: [{ name: "Mark", value: "" }, { name: "Comments", value: "Coordination" }] },
+               { name: "Column C-02", parameters: [{ name: "Mark", value: "C-02" }, { name: "Comments", value: "" }] },
+               { name: "Beam B-03", parameters: [{ name: "Mark", value: "B-03" }, { name: "Comments", value: "Reviewed" }] }
+            ]
+         },
          technologies: ["Python", "Revit API", "Dynamo / pyRevit"],
          workflow: [
             { label: "Model elements", detail: "Provide a collection" },
@@ -30,6 +44,7 @@ window.SITE_DATA = {
             { label: "Review list", detail: "Inspect flagged elements" }
          ],
          thumbnail: "",
+         screenshots: [],
          animatedPreviewUrl: "",
          videoUrl: "",
          githubUrl: "",
@@ -46,6 +61,24 @@ window.SITE_DATA = {
          category: "Data & schedules",
          summary: "Group concrete volumes by grade from a structural schedule exported as CSV.",
          description: "A Python example that reads a CSV schedule and sums volume by concrete grade. The standalone example uses sample rows; real schedules should be checked for missing or invalid values before use.",
+         problem: "Concrete schedules can contain many rows, making grade-by-grade quantity review time-consuming.",
+         approach: "Read a CSV schedule and group its volume values by concrete grade for review.",
+         limitations: [
+            "Missing volumes are treated as zero by the starter; invalid numeric values can raise an error.",
+            "Check units, completeness and source data before relying on any summary."
+         ],
+         visual: {
+            type: "quantity-summary",
+            rows: [
+               { grade: "C32/40", volume: 48.5 },
+               { grade: "C40/50", volume: 112 },
+               { grade: "C32/40", volume: 19.25 }
+            ],
+            summary: [
+               { grade: "C32/40", volume: 67.75 },
+               { grade: "C40/50", volume: 112 }
+            ]
+         },
          technologies: ["Python", "CSV", "BIM"],
          workflow: [
             { label: "CSV schedule", detail: "Provide exported data" },
@@ -54,6 +87,7 @@ window.SITE_DATA = {
             { label: "Review totals", detail: "Check source data" }
          ],
          thumbnail: "",
+         screenshots: [],
          animatedPreviewUrl: "",
          videoUrl: "",
          githubUrl: "",
